@@ -16,11 +16,19 @@ const skills = [
 
 const experiences = [
   {
+    title: 'Internship - MagangHub',
+    type: 'Web Developer',
+    period: '24 November 2025 - 23 Mei 2026',
+    icon: 'i-heroicons-briefcase',
+    color: 'bg-green-500',
+    description: 'Magang di Badan Perencanaan dan Pengembangan Ketenagakerjaan. Bertanggung jawab sebagai Full-Stack/Backend pada proyek SIRENATA, mencakup pembuatan sistem verifikasi berjenjang pusat-daerah, tracking progres SDM, dan pengembangan REST API terstruktur.'
+  },
+  {
     title: "Internship — Brainmatics",
     type: "Full-Stack Web Developer Intern",
     period: "Agustus 2024 – Desember 2024",
     icon: "i-heroicons-briefcase",
-    color: "bg-blue-500",
+    color: "bg-green-500",
     description:
       "Terlibat aktif dalam pengembangan dan pemeliharaan produk perangkat lunak untuk klien sektor pemerintahan. Bekerja secara end-to-end dalam siklus pengembangan aplikasi, mulai dari implementasi fitur baru, perbaikan sistem legacy (bug fixing), hingga restrukturisasi antarmuka untuk meningkatkan User Experience (UX). Beradaptasi dengan berbagai teknologi yang digunakan pada setiap proyek klien.",
   },
@@ -33,6 +41,14 @@ const experiences = [
     description:
       "Program Studi Independen Bersertifikat (SIB) Kampus Merdeka yang berfokus pada pengembangan keahlian Front-End dan Back-End. Selama program, saya menyelesaikan berbagai modul komprehensif dan proyek pengembangan web, yang diakhiri dengan pengerjaan Capstone Project sebagai implementasi nyata dari teknologi yang dipelajari.",
   },
+  {
+    title: 'Universitas Esa Unggul',
+    type: 'S1 Teknik Informatika',
+    period: 'Januari 2021 - Agustus 2025',
+    icon: 'i-heroicons-academic-cap',
+    color: 'bg-emerald-500',
+    description: 'Lulus dengan IPK 3.75 / 4.00. Selama masa studi, aktif mengembangkan keterampilan dalam rekayasa perangkat lunak, dengan fokus utama pada Full-Stack Web Development dan perancangan sistem informasi.'
+  }
 ];
 </script>
 
@@ -56,16 +72,20 @@ const experiences = [
         <div class="space-y-10" v-motion-slide-visible-bottom :delay="100">
 
           <!-- Bio -->
-        <div>
+          <div>
             <div class="flex items-center gap-3 mb-6">
               <div class="h-8 w-1.5 bg-primary rounded-full"></div>
               <h4 class="font-poppins text-2xl font-bold text-gray-900 dark:text-white">Bio</h4>
             </div>
             <p class="text-gray-600 dark:text-gray-400 leading-loose text-justify">
-              Saya <span class="font-semibold text-gray-900 dark:text-white">Mahesa Adi Kusuma</span>, seorang Fresh Graduate jurusan Teknik Informatika dari Universitas Esa Unggul Program Studi Teknik Informatika dengan IPK akhir 3.75. Saya memiliki minat yang besar di bidang IT, khususnya dalam pengembangan web sebagai Front-End, Back-End, maupun Full-Stack Developer.
+              Saya <span class="font-semibold text-gray-900 dark:text-white">Mahesa Adi Kusuma</span>, seorang Fresh
+              Graduate jurusan Teknik Informatika dari Universitas Esa Unggul Program Studi Teknik Informatika dengan
+              IPK akhir 3.75. Saya memiliki minat yang besar di bidang IT, khususnya dalam pengembangan web sebagai
+              Front-End, Back-End, maupun Full-Stack Developer.
             </p>
             <p class="text-gray-600 dark:text-gray-400 leading-loose text-justify mt-4">
-              Saya memiliki keahlian dalam HTML, CSS, JavaScript, dan PHP, serta pengalaman praktis menggunakan framework seperti Laravel dan Tailwind CSS.
+              Saya memiliki keahlian dalam HTML, CSS, JavaScript, dan PHP, serta pengalaman praktis menggunakan
+              framework seperti Laravel dan Tailwind CSS.
             </p>
           </div>
 
@@ -76,14 +96,8 @@ const experiences = [
               <h4 class="font-poppins text-2xl font-bold text-gray-900 dark:text-white">Tech Stack</h4>
             </div>
             <div class="flex flex-wrap gap-2">
-              <UBadge
-                v-for="skill in skills"
-                :key="skill.name"
-                color="primary"
-                variant="soft"
-                size="md"
-                class="gap-1.5"
-              >
+              <UBadge v-for="skill in skills" :key="skill.name" color="primary" variant="soft" size="md"
+                class="gap-1.5">
                 <UIcon :name="skill.icon" class="w-4 h-4" />
                 {{ skill.name }}
               </UBadge>
@@ -101,27 +115,24 @@ const experiences = [
           <!-- Timeline -->
           <div class="relative">
             <!-- Vertical Line -->
-            <div class="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/40 to-transparent"></div>
+            <div
+              class="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/40 to-transparent">
+            </div>
 
             <div class="space-y-10">
               <!-- Experience Item -->
-              <div
-                v-for="(exp, index) in experiences"
-                :key="index"
-                class="relative pl-12 group"
-                v-motion-slide-visible-bottom
-                :delay="300 + index * 150"
-              >
+              <div v-for="(exp, index) in experiences" :key="index" class="relative pl-12 group"
+                v-motion-slide-visible-bottom :delay="300 + index * 150">
                 <!-- Timeline Dot -->
                 <div
                   class="absolute left-0 top-1 w-8 h-8 rounded-full flex items-center justify-center ring-4 ring-white dark:ring-[#0b1120] transition-transform duration-300 group-hover:scale-110"
-                  :class="exp.color"
-                >
+                  :class="exp.color">
                   <UIcon :name="exp.icon" class="w-4 h-4 text-white" />
                 </div>
 
                 <!-- Content -->
-                <div class="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl p-5 transition-all duration-300 group-hover:shadow-md group-hover:border-primary/30">
+                <div
+                  class="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl p-5 transition-all duration-300 group-hover:shadow-md group-hover:border-primary/30">
                   <div class="flex items-start justify-between gap-4 flex-wrap mb-2">
                     <h5 class="font-poppins font-bold text-gray-900 dark:text-white">
                       {{ exp.title }}
@@ -147,5 +158,3 @@ const experiences = [
     </div>
   </section>
 </template>
-
-

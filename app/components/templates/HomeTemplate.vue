@@ -7,6 +7,7 @@
       <MoleculesConnectSection />
       <LazyOrganismsAboutSection />
       <LazyOrganismsProjectsSection />
+      <LazyOrganismsCertificateSection />
     </div>
     <LazyOrganismsFooterSection />
   </div>
