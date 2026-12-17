@@ -1,9 +1,9 @@
 export interface Certificate {
     id: number;
     title: string;
-    type: 'Intership' | 'Course' | 'SIB';
-    position?: string;   // untuk Intership & SIB
-    provider?: string;   // untuk Course (misal: "Dicoding", "Udemy"
+    type: 'Internship' | 'Course' | 'SIB';
+    position?: string;   // untuk Internship & SIB
+    provider?: string;   // untuk Course (misal: "Dicoding", "Udemy")
     description?: string;
     image: string;
 }
@@ -13,14 +13,14 @@ type RawCertificate = Omit<Certificate, 'id'>
 const rawCertificates: RawCertificate[] = [
     {
         title: 'Badan Perencanaan dan Pengembangan Ketenagakerjaan',
-        type: 'Intership',
+        type: 'Internship',
         position: 'Web Developer',
         description: 'Program magang melalui Maganghub Kementerian Ketenagakerjaan (Kemnaker) RI.',
         image: '/images/Certificates/Intership/Maganghub/image.png',
     },
     {
         title: 'Brainmatics - IlmuKomputer.com',
-        type: 'Intership',
+        type: 'Internship',
         position: 'Systems Analysis and Design',
         description: 'Program magang mandiri yang dilaksanakan sebagai bagian dari pemenuhan mata kuliah Magang.',
         image: '/images/Certificates/Intership/Brainmatics/image.png',

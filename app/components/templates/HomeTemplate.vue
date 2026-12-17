@@ -1,14 +1,9 @@
 <template>
-  <div
-    id="home"
-    class="flex flex-col mx-auto justify-center max-w-screen">
-    <div class="px-4">
-      <OrganismsHeroSection />
-      <MoleculesConnectSection />
-      <LazyOrganismsAboutSection />
-      <LazyOrganismsProjectsSection />
-      <LazyOrganismsCertificateSection />
-    </div>
+  <main id="home" class="flex flex-col w-full">
+    <OrganismsHeroSection />
+    <LazyOrganismsProjectsSection />
+    <LazyOrganismsAboutSection />
+    <LazyOrganismsCertificateSection />
     <LazyOrganismsFooterSection />
-  </div>
+  </main>
 </template>

@@ -5,6 +5,9 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   app: {
+    head: {
+      htmlAttrs: { lang: "id" },
+    },
     layoutTransition: { name: "layout", mode: "out-in" },
   },
   css: ["~/assets/css/main.css"],
@@ -15,6 +18,26 @@ export default defineNuxtConfig({
     "@vueuse/motion/nuxt",
     "@nuxt/fonts",
   ],
+  fonts: {
+    families: [
+      {
+        name: "Plus Jakarta Sans",
+        provider: "google",
+        weights: [400, 500, 600, 700],
+      },
+      {
+        name: "Instrument Serif",
+        provider: "google",
+        weights: [400],
+        styles: ["normal", "italic"],
+      },
+      {
+        name: "JetBrains Mono",
+        provider: "google",
+        weights: [400, 500],
+      },
+    ],
+  },
   image: {
     inject: true,
   },

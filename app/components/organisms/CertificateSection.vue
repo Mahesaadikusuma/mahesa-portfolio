@@ -1,195 +1,180 @@
 <script setup lang="ts">
 const { certificates } = useCertificate();
 
-// State untuk mengatur Modal
-// const isModalOpen = ref(false);
-// const selectedImage = ref('');
-// const selectedTitle = ref('');
-// const selectedDescription = ref('');
-// const selectedType = ref('');
-// const imageLoading = ref(true);
-
-// Tipe yang punya "posisi" (internship-like)
-const typesWithPosition: Certificate['type'][] = ['Intership', 'SIB'];
+const typesWithPosition: Certificate["type"][] = ["Internship", "SIB"];
 
 const hasPosition = (card: Certificate) =>
-    typesWithPosition.includes(card.type) && !!card.position;
+  typesWithPosition.includes(card.type) && !!card.position;
 
 const hasProvider = (card: Certificate) =>
-    card.type === 'Course' && !!card.provider;
-
-type BadgeColor = 'neutral' | 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error';
-const typeColorMap: Record<Certificate['type'], BadgeColor> = {
-    Course: 'neutral',
-    Intership: 'info',
-    SIB: 'success',
-};
-
-const getTypeColor = (type: Certificate['type']) => typeColorMap[type] ?? 'neutral';
+  card.type === "Course" && !!card.provider;
 
 const modal = reactive({
-    isOpen: false,
-    imageLoading: true,
-    title: "",
-    type: "" as Certificate['type'],
-    position: "",
-    provider: "",
-    description: "",
-    image: "",
+  isOpen: false,
+  imageLoading: true,
+  title: "",
+  type: "" as Certificate["type"],
+  subtitle: "",
+  image: "",
 });
 
-const buildDescription = (card: Certificate) => {
-    if (hasPosition(card)) return `${card.type} · ${card.position}`;
-    if (hasProvider(card)) return `${card.type} · ${card.provider}`;
-    return card.type;
+const buildSubtitle = (card: Certificate) => {
+  if (hasPosition(card)) return `${card.type} · ${card.position}`;
+  if (hasProvider(card)) return `${card.type} · ${card.provider}`;
+  return card.type;
 };
-
 
 const openModal = (card: Certificate) => {
-    if (!card.image) return;
+  if (!card.image) return;
 
-    modal.imageLoading = true;
-    modal.title = card.title;
-    modal.type = card.type;
-    modal.position = card.position ?? '';
-    modal.provider = card.provider ?? '';
-    modal.description = buildDescription(card);
-
-    modal.image = card.image;
-    modal.isOpen = true;
+  modal.imageLoading = true;
+  modal.title = card.title;
+  modal.type = card.type;
+  modal.subtitle = buildSubtitle(card);
+  modal.image = card.image;
+  modal.isOpen = true;
 };
 
-// Fungsi untuk membuka modal (terima object card utuh agar lebih mudah)
-// ini pakai ref
-// const openModal = (card: any) => {
-//   if (card.image) {
-//     imageLoading.value = true;
-//     selectedImage.value = card.image;
-//     selectedTitle.value = card.title;
-//     selectedType.value = card.type;
-
-//     selectedDescription.value = card.type === 'Intership' && card.position
-//       ? `Internship · ${card.position}`
-//       : card.type;
-
-//     isModalOpen.value = true;
-//   }
-// };
-
 const onImageLoad = () => {
-    modal.imageLoading = false;
+  modal.imageLoading = false;
 };
 </script>
 
 <template>
-    <section id="certificate" class="py-20 lg:py-24 w-full">
-        <UContainer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16" v-motion-slide-visible-bottom>
-                <h2 class="text-primary font-semibold tracking-widest uppercase text-sm mb-3">
-                    Certification
-                </h2>
-                <h3 class="font-poppins text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-                    My Certificates
-                </h3>
+  <section id="certificate" class="py-20 lg:py-28 border-t border-[var(--ui-border)]">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <!-- Left-Aligned Editorial Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+            04 / Sertifikasi
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ui-text)] mt-2">
+            Sertifikat &amp; Program
+          </h2>
+        </div>
+
+        <p class="text-sm text-[var(--ui-text-muted)] max-w-sm leading-relaxed">
+          Bukti penyelesaian program magang industri dan studi independen bersertifikat.
+        </p>
+      </div>
+
+      <!-- 3-Column Editorial Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <article
+          v-for="card in certificates"
+          :key="card.id"
+          class="group flex flex-col"
+        >
+          <button
+            type="button"
+            class="w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:focus-visible:ring-teal-400 rounded-lg"
+            :aria-label="`Lihat sertifikat ${card.title}`"
+            @click="openModal(card)"
+          >
+            <div class="w-full aspect-[4/3] overflow-hidden rounded-lg border border-[var(--ui-border)] bg-[var(--ui-bg-muted)]">
+              <NuxtImg
+                v-if="card.image"
+                format="webp"
+                loading="lazy"
+                :src="card.image"
+                :alt="card.title"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div
+                v-else
+                class="w-full h-full flex items-center justify-center text-[var(--ui-text-muted)]"
+              >
+                <UIcon name="i-heroicons-photo" class="w-10 h-10 opacity-40" />
+              </div>
             </div>
+          </button>
 
-            <UPageGrid>
-                <div v-for="(card, index) in certificates" :key="card.id" v-motion-slide-visible-bottom
-                    :delay="index * 100">
-                    <UPageCard spotlight spotlight-color="primary" class="group h-full flex flex-col">
-                        <div class="w-full relative aspect-[4/3] sm:aspect-video overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800/50 mb-4 cursor-pointer"
-                            @click="openModal(card)">
-                            <div class="absolute top-3 left-3 z-10">
-                                <UBadge :color="getTypeColor(card.type)" variant="solid" class="shadow-sm">
-                                    {{ card.type }}
-                                </UBadge>
-                            </div>
+          <div class="mt-4 flex-1 flex flex-col">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
+              {{ card.type }}
+            </span>
 
-                            <NuxtImg v-if="card.image" format="webp" loading="lazy" :src="card.image" :alt="card.title"
-                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                            <div v-else
-                                class="w-full h-full flex items-center justify-center text-gray-400 bg-gray-200 dark:bg-gray-800">
-                                <UIcon name="i-heroicons-photo" class="w-12 h-12 opacity-50" />
-                            </div>
+            <h3 class="font-semibold text-base text-[var(--ui-text)] mt-1.5 leading-snug">
+              {{ card.title }}
+            </h3>
 
-                            <div
-                                class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                <UIcon name="i-heroicons-magnifying-glass-plus"
-                                    class="w-10 h-10 text-white drop-shadow-md" />
-                            </div>
-                        </div>
+            <p v-if="hasPosition(card)" class="text-sm text-teal-700 dark:text-teal-400 mt-0.5">
+              {{ card.position }}
+            </p>
+            <p v-else-if="hasProvider(card)" class="text-sm text-teal-700 dark:text-teal-400 mt-0.5">
+              {{ card.provider }}
+            </p>
 
-                        <div class="flex-1 pb-2">
-                            <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-1 line-clamp-2">
-                                {{ card.title }}
-                            </h4>
+            <p v-if="card.description" class="text-sm text-[var(--ui-text-muted)] mt-2 leading-relaxed flex-1">
+              {{ card.description }}
+            </p>
 
-                            <div v-if="hasPosition(card)"
-                                class="flex items-center gap-1.5 mb-3 text-primary-500 dark:text-primary-400 font-medium text-sm">
-                                <UIcon name="i-heroicons-briefcase" class="w-4 h-4" />
-                                <span>{{ card.position }}</span>
-                            </div>
-                            <div v-else-if="hasProvider(card)"
-                                class="flex items-center gap-1.5 mb-3 text-primary-500 dark:text-primary-400 font-medium text-sm">
-                                <UIcon name="i-heroicons-academic-cap" class="w-4 h-4" />
-                                <span>{{ card.provider }}</span>
-                            </div>
-                            <div v-else class="mb-3"></div>
+            <button
+              type="button"
+              class="mt-4 inline-flex items-center gap-1 text-xs font-mono uppercase tracking-[0.1em] text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors cursor-pointer w-fit"
+              @click="openModal(card)"
+            >
+              <span>Lihat Sertifikat</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
 
-                            <p v-if="card.description" class="text-sm text-gray-500 dark:text-gray-400">
-                                {{
-                                    card.description.length > 100
-                                        ? card.description.slice(0, 100) + "..."
-                                        : card.description
-                                }}
-                            </p>
-                        </div>
-                    </UPageCard>
-                </div>
-            </UPageGrid>
-        </UContainer>
+    <!-- Modal Preview -->
+    <UModal scrollable v-model:open="modal.isOpen" :ui="{ content: 'sm:max-w-3xl bg-[var(--ui-bg-elevated)]' }">
+      <template #header>
+        <div class="min-w-0">
+          <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+            {{ modal.subtitle }}
+          </span>
+          <h3 class="text-base sm:text-lg font-semibold text-[var(--ui-text)] truncate mt-1">
+            {{ modal.title }}
+          </h3>
+        </div>
+      </template>
 
-        <!-- Modal Preview (pakai slot bawaan Nuxt UI) -->
-        <UModal scrollable v-model:open="modal.isOpen" :ui="{ content: 'sm:max-w-3xl' }">
-            <template #header>
-                <div class="min-w-0">
-                    <UBadge :color="getTypeColor(modal.type)" variant="subtle" size="sm"
-                        class="mb-1.5">
-                        {{ modal.type }}
-                    </UBadge>
-                    <h3 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white truncate">
-                        {{ modal.title }}
-                    </h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                        {{ modal.description }}
-                    </p>
-                </div>
-            </template>
+      <template #body>
+        <div class="relative bg-[var(--ui-bg-muted)] border border-[var(--ui-border)] h-[60vh] sm:h-[65vh] flex items-center justify-center overflow-hidden rounded-lg">
+          <div v-if="modal.imageLoading" class="absolute inset-0 flex items-center justify-center">
+            <UIcon name="i-heroicons-arrow-path" class="w-7 h-7 animate-spin text-[var(--ui-text-muted)]" />
+          </div>
 
-            <template #body>
-                <div
-                    class="relative bg-gray-100 dark:bg-gray-900 h-[60vh] sm:h-[65vh] flex items-center justify-center overflow-hidden rounded-lg">
-                    <div v-if="modal.imageLoading" class="absolute inset-0 flex items-center justify-center">
-                        <UIcon name="i-heroicons-arrow-path" class="w-8 h-8 animate-spin text-gray-400" />
-                    </div>
+          <NuxtImg
+            v-if="modal.image"
+            :src="modal.image"
+            :alt="modal.title"
+            class="max-w-full max-h-full w-auto h-auto object-contain transition-opacity duration-300"
+            :class="modal.imageLoading ? 'opacity-0' : 'opacity-100'"
+            @load="onImageLoad"
+          />
+        </div>
+      </template>
 
-                    <NuxtImg v-if="modal.image" :src="modal.image" :alt="modal.title"
-                        class="max-w-full max-h-full w-auto h-auto object-contain transition-opacity duration-300"
-                        :class="modal.imageLoading ? 'opacity-0' : 'opacity-100'" @load="onImageLoad" />
-                </div>
-            </template>
-
-            <template #footer>
-                <div class="flex items-center justify-end gap-2 w-full">
-                    <UButton icon="i-heroicons-arrow-top-right-on-square" color="neutral" variant="soft" size="sm"
-                        :to="modal.image" target="_blank">
-                        Buka Gambar Asli
-                    </UButton>
-                    <UButton color="neutral" variant="solid" size="sm" @click="modal.isOpen = false">
-                        Tutup
-                    </UButton>
-                </div>
-            </template>
-        </UModal>
-    </section>
+      <template #footer>
+        <div class="flex items-center justify-end gap-2 w-full">
+          <UButton
+            icon="i-heroicons-arrow-top-right-on-square"
+            color="neutral"
+            variant="outline"
+            size="sm"
+            :to="modal.image"
+            target="_blank"
+          >
+            Buka Gambar Asli
+          </UButton>
+          <UButton
+            color="neutral"
+            variant="solid"
+            size="sm"
+            @click="modal.isOpen = false"
+          >
+            Tutup
+          </UButton>
+        </div>
+      </template>
+    </UModal>
+  </section>
 </template>

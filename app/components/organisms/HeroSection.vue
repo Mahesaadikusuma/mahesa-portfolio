@@ -1,43 +1,112 @@
-<script setup lang="ts">
-import { ref } from 'vue';
-import { HeroCenteredStack } from '../molecules/hero';
-import type { Tab } from '~/Tabs';
-
-
-
-const tabs: Tab[] = [
-  { id: 'ts', name: 'mahesa.ts', icon: 'i-vscode-icons-file-type-typescript-official' },
-  { id: 'php', name: 'Developer.php', icon: 'i-vscode-icons-file-type-php' },
-  { id: 'json', name: 'developer.json', icon: 'i-vscode-icons-file-type-json' }
-];
-
-const currentTab = ref('ts');
-</script>
-
 <template>
-  <section class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden  pb-24">
+  <section class="w-full">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+      <!-- Top Metadata Row -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[var(--ui-border)] font-mono text-xs uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
+        <span>00 / PORTOFOLIO — BEKASI, INDONESIA</span>
+        <span class="inline-flex items-center gap-2 text-[var(--ui-text)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-teal-700 dark:bg-teal-400" aria-hidden="true" />
+          Tersedia untuk peluang kerja
+        </span>
+      </div>
 
-    <!-- Background Grid -->
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:48px_48px] opacity-50 dark:opacity-30 pointer-events-none" aria-hidden="true"></div>
-    
-    <!-- ini dibalik layarjika tidak gunakan v-model -->
-    <!-- <HeroCenteredStack 
-      :active-tab="currentTab"
-      @update:active-tab="(val) => currentTab = val"
-      :tabs="tabs"
-    /> -->
+      <!-- Main Asymmetric Hero Block -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-12 lg:pt-16 items-end">
+        <div class="lg:col-span-8">
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-[-0.03em] leading-[1.08] text-[var(--ui-text)]">
+            Mahesa Adi Kusuma.
+            <br />
+            <span class="font-serif italic font-normal text-teal-800 dark:text-teal-400">
+              Membangun aplikasi web yang rapi dan terukur.
+            </span>
+          </h1>
+        </div>
 
-    <HeroCenteredStack 
-      v-model:active-tab="currentTab"
-      description=""
-      :tabs="tabs"
-    />
+        <div class="lg:col-span-4 space-y-6">
+          <p class="text-sm sm:text-base leading-relaxed text-[var(--ui-text-muted)]">
+            Full-Stack Web Developer dengan fokus pada ekosistem Laravel, Vue, dan Nuxt.
+            Berpengalaman mengembangkan sistem informasi pemerintahan skala nasional
+            hingga aplikasi transaksi berbasis arsitektur bersih.
+          </p>
 
-    <!-- Scroll Hint -->
-    <div v-motion-fade :delay="600" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-gray-400 dark:text-gray-600">
-      <span class="text-[10px] tracking-[0.25em] uppercase font-mono">scroll</span>
-      <UIcon name="i-heroicons-chevron-down" class="w-4 h-4 animate-bounce" />
+          <div class="flex flex-wrap items-center gap-3">
+            <NuxtLink
+              to="/#projects"
+              class="bg-[var(--ui-bg-inverted)] text-[var(--ui-bg)] hover:opacity-90 px-5 py-2.5 rounded-lg text-sm font-medium inline-flex items-center gap-2 transition-opacity"
+            >
+              <span>Lihat Proyek Pilihan</span>
+              <UIcon name="i-heroicons-arrow-down-right" class="w-4 h-4" />
+            </NuxtLink>
+
+            <a
+              href="mailto:mahesaadikusuma@gmail.com"
+              class="border border-[var(--ui-border)] hover:border-[var(--ui-text)] px-5 py-2.5 rounded-lg text-sm font-medium text-[var(--ui-text)] transition-colors"
+            >
+              Hubungi via Email
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom 4-Column Swiss Facts Bar -->
+      <div class="mt-16 lg:mt-20 pt-8 border-t border-[var(--ui-border)] grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
+            FOKUS UTAMA
+          </p>
+          <p class="text-sm font-medium text-[var(--ui-text)] mt-2">
+            Laravel, Livewire, Vue &amp; Nuxt
+          </p>
+        </div>
+
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
+            PENGALAMAN TERAKHIR
+          </p>
+          <p class="text-sm font-medium text-[var(--ui-text)] mt-2">
+            Web Developer Intern, Kemnaker RI
+          </p>
+        </div>
+
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
+            PENDIDIKAN
+          </p>
+          <p class="text-sm font-medium text-[var(--ui-text)] mt-2">
+            S1 Teknik Informatika · IPK 3.75
+          </p>
+        </div>
+
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
+            TAUTAN
+          </p>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-sm font-medium">
+            <a
+              href="https://github.com/Mahesaadikusuma"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href="https://linkedin.com/in/mahesa-adi-kusuma"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href="mailto:mahesaadikusuma@gmail.com"
+              class="text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+            >
+              Email ↗
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
-
   </section>
 </template>

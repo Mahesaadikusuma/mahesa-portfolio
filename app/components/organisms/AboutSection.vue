@@ -1,160 +1,164 @@
 <script setup lang="ts">
-const skills = [
-  { name: "HTML", icon: "i-vscode-icons-file-type-html" },
-  { name: "CSS", icon: "i-vscode-icons-file-type-css" },
-  { name: "JavaScript", icon: "i-vscode-icons-file-type-js" },
-  { name: "TypeScript", icon: "i-vscode-icons-file-type-typescript" },
-  { name: "Vue.js", icon: "i-vscode-icons-file-type-vue" },
-  { name: "Nuxt.js", icon: "i-vscode-icons-file-type-nuxt" },
-  { name: "PHP", icon: "i-devicon-php" },
-  { name: "Laravel", icon: "i-devicon-laravel" },
-  { name: "Tailwind CSS", icon: "i-vscode-icons-file-type-tailwind" },
-  { name: "Bootstrap CSS", icon: "i-logos:bootstrap" },
-  { name: "Figma", icon: "i-devicon-figma" },
-  { name: "MySQL", icon: "i-devicon-mysql" },
+const skillGroups = [
+  {
+    title: "Back-End & Data",
+    items: ["PHP", "Laravel", "Livewire", "REST API", "MySQL", "Repository Pattern"],
+  },
+  {
+    title: "Front-End",
+    items: ["HTML & CSS", "JavaScript", "TypeScript", "Vue.js", "Nuxt", "Tailwind CSS", "Bootstrap"],
+  },
+  {
+    title: "Alat & Integrasi",
+    items: ["Git & GitHub", "Midtrans API", "Laravel Modules", "Spatie Permission", "Figma"],
+  },
 ];
 
 const experiences = [
   {
-    title: 'Internship - MagangHub',
-    type: 'Web Developer',
-    period: '24 November 2025 - 23 Mei 2026',
-    icon: 'i-heroicons-briefcase',
-    color: 'bg-green-500',
-    description: 'Magang di Badan Perencanaan dan Pengembangan Ketenagakerjaan. Bertanggung jawab sebagai Full-Stack/Backend pada proyek SIRENATA, mencakup pembuatan sistem verifikasi berjenjang pusat-daerah, tracking progres SDM, dan pengembangan REST API terstruktur.'
+    title: "MagangHub — Kemnaker RI",
+    type: "Web Developer Intern · Pusrenaker",
+    period: "Nov 2025 — Mei 2026",
+    description:
+      "Bertanggung jawab sebagai pengembang Full-Stack/Back-End pada platform SIRENATA di Badan Perencanaan dan Pengembangan Ketenagakerjaan. Membangun sistem verifikasi berjenjang pusat-provinsi-kabupaten/kota, pelacakan progres pembelajaran ASN, serta dokumentasi dan layanan REST API terstruktur.",
   },
   {
-    title: "Internship — Brainmatics",
+    title: "Brainmatics — IlmuKomputer.com",
     type: "Full-Stack Web Developer Intern",
-    period: "Agustus 2024 – Desember 2024",
-    icon: "i-heroicons-briefcase",
-    color: "bg-green-500",
+    period: "Agu 2024 — Des 2024",
     description:
-      "Terlibat aktif dalam pengembangan dan pemeliharaan produk perangkat lunak untuk klien sektor pemerintahan. Bekerja secara end-to-end dalam siklus pengembangan aplikasi, mulai dari implementasi fitur baru, perbaikan sistem legacy (bug fixing), hingga restrukturisasi antarmuka untuk meningkatkan User Experience (UX). Beradaptasi dengan berbagai teknologi yang digunakan pada setiap proyek klien.",
+      "Terlibat dalam pengembangan dan pemeliharaan perangkat lunak untuk klien sektor pemerintahan secara end-to-end, mencakup implementasi fitur baru, perbaikan sistem legacy, serta perapihan antarmuka pengguna.",
   },
   {
     title: "SIB Dicoding Cycle 6",
-    type: "Front-End & Back-End Student",
-    period: "Februari 2024 – Juni 2024",
-    icon: "i-heroicons-academic-cap",
-    color: "bg-green-500",
+    type: "Peserta Studi Independen · Front-End & Back-End",
+    period: "Feb 2024 — Jun 2024",
     description:
-      "Program Studi Independen Bersertifikat (SIB) Kampus Merdeka yang berfokus pada pengembangan keahlian Front-End dan Back-End. Selama program, saya menyelesaikan berbagai modul komprehensif dan proyek pengembangan web, yang diakhiri dengan pengerjaan Capstone Project sebagai implementasi nyata dari teknologi yang dipelajari.",
+      "Menyelesaikan program Studi Independen Bersertifikat Kampus Merdeka pada jalur pengembangan web Front-End dan Back-End, ditutup dengan kolaborasi tim membangun Capstone Project Nusantara Trip.",
   },
   {
-    title: 'Universitas Esa Unggul',
-    type: 'S1 Teknik Informatika',
-    period: 'Januari 2021 - Agustus 2025',
-    icon: 'i-heroicons-academic-cap',
-    color: 'bg-emerald-500',
-    description: 'Lulus dengan IPK 3.75 / 4.00. Selama masa studi, aktif mengembangkan keterampilan dalam rekayasa perangkat lunak, dengan fokus utama pada Full-Stack Web Development dan perancangan sistem informasi.'
-  }
+    title: "Universitas Esa Unggul",
+    type: "S1 Teknik Informatika · IPK 3.75 / 4.00",
+    period: "Jan 2021 — Agu 2025",
+    description:
+      "Menyelesaikan studi sarjana dengan fokus rekayasa perangkat lunak, perancangan sistem informasi, dan pengembangan aplikasi web Full-Stack termasuk proyek skripsi PiutangKu.",
+  },
 ];
 </script>
 
-
 <template>
-  <section id="about" class="py-20 lg:py-32 w-full">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-20" v-motion-slide-visible-bottom>
-        <h2 class="text-primary font-semibold tracking-widest uppercase text-sm mb-3">Who am I</h2>
-        <h3 class="font-poppins text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-          About Me
-        </h3>
-      </div>
-
-      <!-- Main Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-
-        <!-- Left: Bio + Skills -->
-        <div class="space-y-10" v-motion-slide-visible-bottom :delay="100">
-
-          <!-- Bio -->
-          <div>
-            <div class="flex items-center gap-3 mb-6">
-              <div class="h-8 w-1.5 bg-primary rounded-full"></div>
-              <h4 class="font-poppins text-2xl font-bold text-gray-900 dark:text-white">Bio</h4>
+  <div>
+    <!-- Band 1: About & Skills -->
+    <section id="about" class="py-20 lg:py-28 border-t border-[var(--ui-border)]">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Left Column -->
+          <div class="lg:col-span-4 space-y-8">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+                02 / Tentang
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ui-text)] mt-2">
+                Profil &amp; Keahlian
+              </h2>
             </div>
-            <p class="text-gray-600 dark:text-gray-400 leading-loose text-justify">
-              Saya <span class="font-semibold text-gray-900 dark:text-white">Mahesa Adi Kusuma</span>, seorang Fresh
-              Graduate jurusan Teknik Informatika dari Universitas Esa Unggul Program Studi Teknik Informatika dengan
-              IPK akhir 3.75. Saya memiliki minat yang besar di bidang IT, khususnya dalam pengembangan web sebagai
-              Front-End, Back-End, maupun Full-Stack Developer.
-            </p>
-            <p class="text-gray-600 dark:text-gray-400 leading-loose text-justify mt-4">
-              Saya memiliki keahlian dalam HTML, CSS, JavaScript, dan PHP, serta pengalaman praktis menggunakan
-              framework seperti Laravel dan Tailwind CSS.
-            </p>
+
+            <dl class="border-t border-[var(--ui-border)] divide-y divide-[var(--ui-border)] text-sm">
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ui-text-muted)]">Lokasi</dt>
+                <dd class="font-medium text-[var(--ui-text)] text-right">Kab. Bekasi, Jawa Barat</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ui-text-muted)]">Pendidikan</dt>
+                <dd class="font-medium text-[var(--ui-text)] text-right">S1 Teknik Informatika</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ui-text-muted)]">IPK Akhir</dt>
+                <dd class="font-mono font-medium text-[var(--ui-text)] text-right">3.75 / 4.00</dd>
+              </div>
+            </dl>
           </div>
 
-          <!-- Skills -->
-          <div>
-            <div class="flex items-center gap-3 mb-6">
-              <div class="h-8 w-1.5 bg-primary rounded-full"></div>
-              <h4 class="font-poppins text-2xl font-bold text-gray-900 dark:text-white">Tech Stack</h4>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <UBadge v-for="skill in skills" :key="skill.name" color="primary" variant="soft" size="md"
-                class="gap-1.5">
-                <UIcon :name="skill.icon" class="w-4 h-4" />
-                {{ skill.name }}
-              </UBadge>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Work Experience Timeline -->
-        <div v-motion-slide-visible-bottom :delay="200">
-          <div class="flex items-center gap-3 mb-10">
-            <div class="h-8 w-1.5 bg-primary rounded-full"></div>
-            <h4 class="font-poppins text-2xl font-bold text-gray-900 dark:text-white">Work Experience</h4>
-          </div>
-
-          <!-- Timeline -->
-          <div class="relative">
-            <!-- Vertical Line -->
-            <div
-              class="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/40 to-transparent">
+          <!-- Right Column -->
+          <div class="lg:col-span-8 space-y-12">
+            <div class="space-y-4 max-w-2xl">
+              <p class="text-base leading-relaxed text-[var(--ui-text)]">
+                Saya <span class="font-semibold">Mahesa Adi Kusuma</span>, lulusan Teknik Informatika dari
+                Universitas Esa Unggul yang berfokus pada pengembangan aplikasi web sebagai Front-End, Back-End,
+                maupun Full-Stack Developer.
+              </p>
+              <p class="text-base leading-relaxed text-[var(--ui-text-muted)]">
+                Terbiasa membangun sistem menggunakan ekosistem PHP/Laravel dan JavaScript/Vue/Nuxt dengan perhatian
+                pada struktur kode yang bersih, alur otorisasi yang rapi, serta antarmuka yang nyaman dipakai di
+                berbagai ukuran layar.
+              </p>
             </div>
 
-            <div class="space-y-10">
-              <!-- Experience Item -->
-              <div v-for="(exp, index) in experiences" :key="index" class="relative pl-12 group"
-                v-motion-slide-visible-bottom :delay="300 + index * 150">
-                <!-- Timeline Dot -->
+            <!-- Kemampuan Teknis -->
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ui-text-muted)] mb-6">
+                Kemampuan Teknis
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 border border-[var(--ui-border)] rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-[var(--ui-border)] bg-[var(--ui-bg-elevated)]">
                 <div
-                  class="absolute left-0 top-1 w-8 h-8 rounded-full flex items-center justify-center ring-4 ring-white dark:ring-[#0b1120] transition-transform duration-300 group-hover:scale-110"
-                  :class="exp.color">
-                  <UIcon :name="exp.icon" class="w-4 h-4 text-white" />
-                </div>
-
-                <!-- Content -->
-                <div
-                  class="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl p-5 transition-all duration-300 group-hover:shadow-md group-hover:border-primary/30">
-                  <div class="flex items-start justify-between gap-4 flex-wrap mb-2">
-                    <h5 class="font-poppins font-bold text-gray-900 dark:text-white">
-                      {{ exp.title }}
-                    </h5>
-                    <UBadge color="primary" variant="soft" size="sm">
-                      {{ exp.type }}
-                    </UBadge>
-                  </div>
-                  <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 mb-3">
-                    <UIcon name="i-heroicons-calendar" class="w-3.5 h-3.5" />
-                    {{ exp.period }}
-                  </span>
-                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed text-justify">
-                    {{ exp.description }}
-                  </p>
+                  v-for="group in skillGroups"
+                  :key="group.title"
+                  class="p-6"
+                >
+                  <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-teal-700 dark:text-teal-400 mb-4">
+                    {{ group.title }}
+                  </h4>
+                  <ul class="space-y-2 text-sm text-[var(--ui-text)]">
+                    <li v-for="item in group.items" :key="item">
+                      {{ item }}
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Band 2: Work Experience & Education -->
+    <section id="experience" class="py-20 lg:py-28 border-t border-[var(--ui-border)]">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="mb-12">
+          <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+            03 / Pengalaman &amp; Pendidikan
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ui-text)] mt-2">
+            Riwayat Karier
+          </h2>
+        </div>
+
+        <div class="border-y border-[var(--ui-border)] divide-y divide-[var(--ui-border)]">
+          <article
+            v-for="exp in experiences"
+            :key="exp.title"
+            class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 py-8"
+          >
+            <div class="lg:col-span-3 font-mono text-xs text-[var(--ui-text-muted)] pt-1">
+              {{ exp.period }}
+            </div>
+
+            <div class="lg:col-span-4">
+              <h3 class="font-semibold text-lg text-[var(--ui-text)]">
+                {{ exp.title }}
+              </h3>
+              <p class="text-sm text-teal-700 dark:text-teal-400 mt-1">
+                {{ exp.type }}
+              </p>
+            </div>
+
+            <p class="lg:col-span-5 text-sm leading-relaxed text-[var(--ui-text-muted)]">
+              {{ exp.description }}
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
 </template>

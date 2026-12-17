@@ -1,102 +1,93 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from "@nuxt/ui";
+const mobileOpen = ref(false);
 
-const route = useRoute();
-const isScrolled = ref(false);
+const navItems = [
+  { label: "Proyek", to: "/#projects" },
+  { label: "Tentang", to: "/#about" },
+  { label: "Pengalaman", to: "/#experience" },
+  { label: "Sertifikat", to: "/#certificate" },
+];
 
-onMounted(() => {
-  const handleScroll = () => {
-    isScrolled.value = window.scrollY > 20;
-  };
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  onUnmounted(() => window.removeEventListener("scroll", handleScroll));
-});
-
-const items = computed<NavigationMenuItem[]>(() => [
-  {
-    label: "Home",
-    to: `/`,
-    icon: "i-heroicons-home",
-    active: route.path === "/",
-  },
-  {
-    label: "About",
-    to: "/#about",
-    icon: "i-heroicons-user",
-    active: false,
-  },
-  {
-    label: "Projects",
-    icon: "i-heroicons-rocket-launch",
-    to: "/#projects",
-    active: false,
-  },
-]);
+const socialLinks = [
+  { label: "GitHub", href: "https://github.com/Mahesaadikusuma" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/mahesa-adi-kusuma" },
+  { label: "Email", href: "mailto:mahesaadikusuma@gmail.com" },
+];
 </script>
 
 <template>
-  <UHeader
-    toggle-side="right"
-    mode="drawer"
-    :class="[
-      'transition-all duration-300',
-      isScrolled
-        ? 'backdrop-blur-xl bg-white/80 dark:bg-[#0b1120]/80 border-b border-gray-200/70 dark:border-gray-800/70 shadow-sm shadow-gray-100/50 dark:shadow-black/20'
-        : 'bg-transparent border-b border-transparent'
-    ]"
-  >
-    <template #title>
-      <div class="flex items-center gap-3">
-        <!-- macOS Window Dots -->
-        <div class="hidden sm:flex items-center gap-1.5">
-          <AtomsWindowIndicators />
-        </div>
+  <header class="sticky top-0 z-40 border-b border-[var(--ui-border)] bg-[var(--ui-bg)]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+      <NuxtLink
+        to="/"
+        class="font-sans text-base font-semibold tracking-tight text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors shrink-0"
+      >
+        Mahesa<span class="text-teal-700 dark:text-teal-400">.</span>
+      </NuxtLink>
 
-        <!-- Brand Bar -->
-        <div class="flex items-center gap-2 px-3 py-1.5 bg-gray-100 dark:bg-white/5 rounded-lg border border-gray-200 dark:border-white/10 max-w-sm w-full">
-          <UIcon name="i-simple-icons-github" class="text-gray-500 dark:text-gray-400 w-4 h-4 shrink-0" />
-          <span class="text-sm text-gray-600 dark:text-gray-300 truncate font-medium">
-            Mahesa Adi Kusuma Portofolio
-          </span>
-        </div>
-      </div>
-    </template>
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-8">
+        <NuxtLink
+          v-for="item in navItems"
+          :key="item.to"
+          :to="item.to"
+          class="text-sm text-[var(--ui-text-muted)] hover:text-[var(--ui-text)] transition-colors"
+        >
+          {{ item.label }}
+        </NuxtLink>
+      </nav>
 
-    <!-- Center Navigation Links -->
-    <UNavigationMenu :items="items" />
+      <div class="flex items-center gap-2 shrink-0">
+        <UColorModeButton aria-label="Ubah tema warna" />
 
-    <template #right>
-      <!-- Dark Mode Toggle -->
-      <UColorModeButton />
-
-      <!-- GitHub Link -->
-      <UTooltip text="Open on GitHub" :kbds="['meta', 'G']">
         <UButton
+          class="md:hidden"
           color="neutral"
           variant="ghost"
-          to="https://github.com/Mahesaadikusuma"
-          target="_blank"
-          icon="i-simple-icons-github"
-          aria-label="GitHub"
-        />
-      </UTooltip>
-    </template>
-
-    <!-- Mobile Drawer -->
-    <template #body>
-      <div class="flex flex-col gap-4 py-4">
-        <div class="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-white/5 rounded-xl border border-gray-200 dark:border-white/10">
-          <UIcon name="i-simple-icons-github" class="text-gray-500 dark:text-gray-400 w-4 h-4 shrink-0" />
-          <span class="text-sm font-medium text-gray-600 dark:text-gray-300">Mahesa Adi Kusuma Portofolio</span>
-        </div>
-
-        <UNavigationMenu
-          :items="items"
-          orientation="vertical"
-          class="-mx-2.5 cursor-pointer"
+          icon="i-heroicons-bars-3"
+          aria-label="Buka menu navigasi"
+          @click="mobileOpen = true"
         />
       </div>
-    </template>
-  </UHeader>
-</template>
+    </div>
 
+    <USlideover v-model:open="mobileOpen" title="Navigasi" side="right">
+      <template #body>
+        <div class="flex flex-col justify-between h-full py-2">
+          <nav aria-label="Navigasi seluler" class="flex flex-col divide-y divide-[var(--ui-border)] border-y border-[var(--ui-border)]">
+            <NuxtLink
+              v-for="(item, index) in navItems"
+              :key="item.to"
+              :to="item.to"
+              class="py-4 flex items-center justify-between text-base font-medium text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+              @click="mobileOpen = false"
+            >
+              <span>{{ item.label }}</span>
+              <span class="font-mono text-xs text-[var(--ui-text-muted)]">
+                {{ String(index + 1).padStart(2, "0") }}
+              </span>
+            </NuxtLink>
+          </nav>
+
+          <div class="pt-8 space-y-3">
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
+              Tautan
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a
+                v-for="link in socialLinks"
+                :key="link.label"
+                :href="link.href"
+                :target="link.href.startsWith('mailto:') ? undefined : '_blank'"
+                :rel="link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'"
+                class="text-sm font-medium text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+                @click="mobileOpen = false"
+              >
+                {{ link.label }} ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </template>
+    </USlideover>
+  </header>
+</template>

@@ -3,7 +3,7 @@ export interface CardIcon {
   icon: string;
   color?: string;
   title: string;
-  to: string;
+  to?: string;
 }
 export interface Feature {
   id: number;
@@ -24,6 +24,11 @@ export interface CardItem {
   title: string;
   subTitle?: string;
   slug: string;
+  year: string;
+  category: string;
+  role: string;
+  featured?: boolean;
+  summary: string;
   description: string;
   icon?: string;
   orientation?: "vertical" | "horizontal";
@@ -45,6 +50,11 @@ const rawProjectsData: RawCardItem[] = [
     title: 'Sirenata - MagangHub',
     subTitle: 'Project MagangHub Di Pusrenaker Kemnaker',
     slug: 'sirenata',
+    year: '2025–2026',
+    category: 'Sistem Informasi Pemerintah',
+    role: 'Full-Stack / Back-End',
+    featured: true,
+    summary: 'Platform pembelajaran daring dan pelaporan Rencana Tenaga Kerja (RTK) dengan verifikasi berjenjang untuk ASN di 38 provinsi dan 514 kabupaten/kota pada Kemnaker RI.',
     description: 'Sistem Informasi Perencanaan Tenaga Kerja (SIRENATA) adalah sebuah platform pembelajaran daring berbasis website yang dirancang untuk meningkatkan kompetensi Aparatur Sipil Negara (ASN) di 38 provinsi dan 514 kabupaten/kota terkait Perencanaan Tenaga Kerja Makro, Mikro, dan Indeks Pembangunan Ketenagakerjaan (IPK). Sistem ini dikembangkan untuk mengatasi keterbatasan ruang dan waktu pada metode pembelajaran tatap muka konvensional, serta memfasilitasi pemerataan pengetahuan secara nasional. Selain berfungsi sebagai media transfer pengetahuan yang terintegrasi dengan aplikasi simulator penghitungan Rencana Tenaga Kerja (RTK), SIRENATA juga menjadi instrumen strategis untuk memetakan kapasitas Sumber Daya Manusia (SDM) di daerah. Melalui fitur pelaporan yang terpusat, sistem ini memfasilitasi pengunggahan pelaporan RTK Daerah (RTKD) oleh masing-masing provinsi dan kabupaten/kota, serta pelaporan RTK Nasional oleh instansi pusat. Lebih lanjut, SIRENATA dilengkapi dengan sistem verifikasi berjenjang untuk mengesahkan agar dokumen RTK tersebut valid dan dapat berlaku. Dalam alur ini, instansi pusat memiliki wewenang penuh untuk memverifikasi pelaporan dari seluruh provinsi hingga kabupaten/kota. Sementara itu, pemerintah provinsi memiliki hak verifikasi khusus untuk mengesahkan RTK di wilayah provinsinya sendiri beserta laporan dari kabupaten/kota yang berada di bawah naungannya (misalnya, Provinsi Jawa Barat memverifikasi kabupaten/kota di wilayah Jawa Barat). Di sisi lain, instansi tingkat kabupaten/kota dikhususkan sebagai penyusun yang hanya bertugas mengunggah dan melaporkan dokumen RTK mereka ke dalam sistem untuk diverifikasi oleh tingkat di atasnya',
     icon: '',
     orientation: 'vertical',
@@ -158,7 +168,7 @@ const rawProjectsData: RawCardItem[] = [
     galleries: [
       {
         id: 1,
-        title: "Thumnbnail-sirenata",
+        title: "Thumbnail Sirenata",
         src: "/images/sirenata/thumbnail-sirenata.png"
       },
       {
@@ -228,11 +238,6 @@ const rawProjectsData: RawCardItem[] = [
       },
       {
         id: 15,
-        title: "Dashboard Sirenata",
-        src: "/images/sirenata/admin-kab-kota/dashboard-kab-kota.png"
-      },
-      {
-        id: 16,
         title: "Rencana Tenaga Kerja Daerah Sirenata",
         src: "/images/sirenata/admin-kab-kota/rencana-tenaga-kerja-daerah-kab-kota.png"
       }
@@ -244,6 +249,11 @@ const rawProjectsData: RawCardItem[] = [
     title: "PiutangKu",
     subTitle: "piutangku skripsi aplikasi piutang akuntansi",
     slug: "piutangku-skripsi-aplikasi-piutang-akuntansi",
+    year: "2025",
+    category: "Aplikasi Akuntansi · Skripsi",
+    role: "Full-Stack Developer",
+    featured: true,
+    summary: "Aplikasi web pengelolaan piutang dagang berbasis Repository Design Pattern dengan pelacakan cicilan real-time, ekspor PDF/Excel, dan pembayaran otomatis Midtrans.",
     description:
       "PiutangKu adalah aplikasi web pengelolaan piutang akuntansi yang saya kembangkan sebagai proyek Tugas Akhir (Skripsi). Dibangun menggunakan ekosistem full-stack Laravel dan Livewire, aplikasi ini dirancang untuk membantu pengguna dalam mencatat, memonitor, dan mengelola piutang dagang secara efisien. Sorotan utama dari proyek ini ada pada arsitektur sistemnya. Saya mengimplementasikan Repository Design Pattern untuk memisahkan logika bisnis dan akses data dari Controller. Pendekatan ini menghasilkan codebase yang jauh lebih terstruktur, mudah diuji (testable), dan skalabel untuk pengembangan lebih lanjut. Secara fungsionalitas, pengguna dapat membuat transaksi piutang berdasarkan produk, mengatur tenor cicilan, serta memantau riwayat pembayaran secara real-time. Sistem ini juga telah terintegrasi dengan payment gateway Midtrans, memungkinkan pelunasan piutang atau pembayaran cicilan dilakukan secara otomatis, aman, dan praktis secara online.",
     icon: "",
@@ -359,28 +369,28 @@ const rawProjectsData: RawCardItem[] = [
         src: "/images/piutangku/Export-data-mou.png",
       },
       {
-        id: 9,
-        title: "gallery 9",
-        src: "/images/piutangku/export-pdf-piutang.png",
-      },
-      {
         id: 10,
         title: "gallery 10",
-        src: "/images/piutangku/export-piutang-detail-pdf.png",
+        src: "/images/piutangku/export-pdf-piutang.png",
       },
       {
         id: 11,
         title: "gallery 11",
-        src: "/images/piutangku/export-piutang-product-excel.png",
+        src: "/images/piutangku/export-piutang-detail-pdf.png",
       },
       {
         id: 12,
         title: "gallery 12",
-        src: "/images/piutangku/invoice-piutang-pdf.png",
+        src: "/images/piutangku/export-piutang-product-excel.png",
       },
       {
         id: 13,
         title: "gallery 13",
+        src: "/images/piutangku/invoice-piutang-pdf.png",
+      },
+      {
+        id: 14,
+        title: "gallery 14",
         src: "/images/piutangku/Midtrans.png",
       },
     ],
@@ -390,6 +400,11 @@ const rawProjectsData: RawCardItem[] = [
     title: "Nusantara Trip",
     subTitle: "Capstone Project Dicoding Cycle 6",
     slug: "capstone-project-dicoding-cycle-6",
+    year: "2024",
+    category: "Capstone SIB Dicoding",
+    role: "Front-End & Back-End",
+    featured: false,
+    summary: "Platform direktori acara dan artikel pariwisata Indonesia berbasis PWA dengan frontend Vanilla JS + Webpack dan backend REST API Laravel.",
     description:
       "NusantaraTrip adalah platform informasi pariwisata Indonesia yang dikembangkan sebagai Capstone Project pada program Studi Independen Bersertifikat (SIB) Dicoding x Kampus Merdeka Cycle 6. Proyek ini dibangun secara kolaboratif oleh tim beranggotakan tiga orang, termasuk saya (Mahesa Adi Kusuma), saat saya berada di semester 6. Secara arsitektur, aplikasi web ini memisahkan logika antarmuka dan manajemen data. Sisi Front-End dibangun menggunakan Vanilla JavaScript yang dioptimalkan dengan Webpack untuk menyajikan antarmuka yang responsif dan interaktif dalam menampilkan informasi. Sementara itu, sisi Back-End dan sistem database dikembangkan menggunakan Laravel, yang menangani seluruh operasi CRUD (Create, Read, Update, Delete) serta manajemen konten. Tujuan utama aplikasi ini adalah menyajikan direktori lengkap mengenai berbagai acara pariwisata dan artikel terkait di Nusantara. Selain itu, kami juga mengintegrasikan fitur ulasan interaktif yang memungkinkan pengguna untuk membagikan pengalaman mereka setelah menghadiri sebuah acara.",
     icon: "",
@@ -424,7 +439,7 @@ const rawProjectsData: RawCardItem[] = [
         id: 4,
         icon: "skill-icons:bootstrap",
         color: "bg-blue-800",
-        title: "Home",
+        title: "Bootstrap",
         to: "/",
       },
     ],
@@ -510,6 +525,11 @@ const rawProjectsData: RawCardItem[] = [
     title: "Furniluxe Livewire",
     subTitle: "furniluxe livewire",
     slug: "furniluxe-livewire",
+    year: "2024",
+    category: "E-Commerce Eksplorasi",
+    role: "Full-Stack Developer",
+    featured: false,
+    summary: "Platform e-commerce furnitur interaktif dengan katalog real-time, keranjang belanja reaktif Livewire, dan panel admin CRUD.",
     description:
       "Furniluxe adalah sebuah platform e-commerce interaktif yang dirancang khusus untuk memfasilitasi transaksi jual beli furnitur secara daring. Proyek ini merupakan inisiatif personal yang saya kembangkan sebagai sarana pembelajaran dan eksplorasi teknis untuk memperdalam keterampilan Full-Stack Development. Aplikasi ini dibangun menggunakan framework Laravel sebagai fondasi backend yang tangguh, yang dipadukan dengan Livewire untuk menciptakan antarmuka pengguna (UI) yang dinamis, reaktif, dan mulus tanpa harus bergantung pada framework JavaScript yang kompleks.",
     icon: "",
@@ -607,6 +627,11 @@ const rawProjectsData: RawCardItem[] = [
     title: "Store Online",
     subTitle: "store online",
     slug: "store-online",
+    year: "2023",
+    category: "Marketplace · BuildWithAngga",
+    role: "Full-Stack Developer",
+    featured: false,
+    summary: "Simulasi marketplace multi-kategori dengan dashboard penjual dan admin serta integrasi Midtrans Payment Gateway.",
     description:
       "Proyek ini adalah sebuah platform e-commerce dan marketplace komprehensif yang saya kembangkan melalui program pembelajaran \"Full-Stack Web Developer: Toko Online\" di BuildWithAngga. Aplikasi ini dirancang untuk mensimulasikan sistem perdagangan daring berskala besar yang terinspirasi dari platform terkemuka masa kini.",
     icon: "",
@@ -671,26 +696,22 @@ const rawProjectsData: RawCardItem[] = [
     features: [
       {
         id: 1,
-        title: "Membangun sistem autentikasi pengguna yang aman dan terstruktur (Login, Register, dan Manajemen Profil) menggunakan Laravel Jetstream"
+        title: "Membangun sistem autentikasi dan manajemen akun pengguna (Login & Register) untuk pembeli maupun pemilik toko"
       },
       {
         id: 2,
-        title: "Membangun katalog produk interaktif yang memungkinkan pengguna melihat detail furnitur, harga, dan ketersediaan stok"
+        title: "Membangun katalog produk multi-kategori dengan halaman detail produk dan galeri foto interaktif menggunakan Vue.js"
       },
       {
         id: 3,
-        title: "Mengimplementasikan fitur keranjang belanja (Shopping Cart) yang reaktif menggunakan Livewire tanpa perlu me-refresh halaman"
+        title: "Mengimplementasikan fitur keranjang belanja (Shopping Cart) serta alur checkout beserta estimasi pengiriman"
       },
       {
         id: 4,
-        title: "Mengembangkan sistem manajemen produk (CRUD) pada halaman Admin untuk menambah, mengubah, dan menghapus data furnitur beserta gambarnya"
+        title: "Mengembangkan dashboard Admin dan Seller untuk mengelola produk, kategori, galeri, serta riwayat transaksi (CRUD)"
       },
       {
         id: 5,
-        title: "Membuat alur checkout sederhana untuk mensimulasikan proses pemesanan barang oleh pelanggan"
-      },
-      {
-        id: 6,
         title: "Mengintegrasikan Midtrans sebagai layanan Payment Gateway untuk menangani proses verifikasi dan pembayaran transaksi pelanggan secara otomatis dan aman"
       },
     ],
@@ -722,6 +743,11 @@ const rawProjectsData: RawCardItem[] = [
     title: "Travel Nomads",
     subTitle: "travel Nomads",
     slug: "travel-nomads",
+    year: "2023",
+    category: "Web Wisata · BuildWithAngga",
+    role: "Full-Stack Developer",
+    featured: false,
+    summary: "Website pemesanan paket perjalanan yang dikembangkan end-to-end mulai dari perancangan UI/UX hingga implementasi Laravel MVC.",
     description:
       "Proyek ini adalah sebuah aplikasi web yang saya bangun untuk memantapkan fundamental sebagai seorang Full-Stack Web Developer. Berbeda dengan pendekatan pengembangan biasa, proyek ini mencakup seluruh siklus pembuatan website secara komprehensif (End-to-End), dimulai dari tahapan perancangan UI/UX Design hingga implementasi kode pada frontend dan backend.",
     icon: "",

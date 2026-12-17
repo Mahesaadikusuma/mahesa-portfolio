@@ -1,33 +1,41 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
 :root {
-  --ui-bg: var(--color-white);
-  --ui-bg-muted: var(--ui-color-neutral-50);
-  --ui-bg-elevated: var(--ui-color-neutral-100);
-  --ui-bg-accented: var(--ui-color-neutral-200);
-  --ui-bg-inverted: var(--ui-color-neutral-900);
+  --ui-bg: #F7F6F2;
+  --ui-bg-muted: #EFEDE7;
+  --ui-bg-elevated: #FFFFFF;
+  --ui-bg-accented: #E6E3DA;
+  --ui-bg-inverted: #141413;
+  --ui-text: #141413;
+  --ui-text-muted: #5C5A54;
+  --ui-border: #E2DFD6;
 }
 
 .dark {
-  --ui-bg: #0b1120;
-  --ui-bg-muted: #0f172a;
-  --ui-bg-elevated: #1e293b;
-  --ui-bg-accented: #334155;
-  --ui-bg-inverted: var(--color-white);
-}
-
-@theme {
-  --font-poppins: Poppins, sans-serif;
+  --ui-bg: #111110;
+  --ui-bg-muted: #181816;
+  --ui-bg-elevated: #1D1D1A;
+  --ui-bg-accented: #262622;
+  --ui-bg-inverted: #F2F1EC;
+  --ui-text: #F2F1EC;
+  --ui-text-muted: #A09E95;
+  --ui-border: #262622;
 }
 
 @layer base {
   html {
-    @apply scroll-smooth;
+    @apply scroll-smooth antialiased;
   }
 
-  p {
-    @apply text-sm font-serif font-light;
+  body {
+    @apply bg-[var(--ui-bg)] text-[var(--ui-text)] font-sans selection:bg-teal-700/15 dark:selection:bg-teal-400/20;
   }
 
   .no-scrollbar::-webkit-scrollbar {
@@ -35,7 +43,7 @@
   }
 
   .no-scrollbar {
-    -ms-overflow-style: none; /* IE dan Edge */
-    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

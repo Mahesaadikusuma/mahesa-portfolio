@@ -1,151 +1,140 @@
 <script setup lang="ts">
 const { cards } = useCards();
 
-const page = ref(1);
-// Ubah angka ini untuk sementara waktu menjadi 2
-const itemPerPage = ref(4); 
-
-const paginatedCards = computed(() => {
-  const startIndex = (page.value - 1) * itemPerPage.value;
-  const endIndex = startIndex + itemPerPage.value;
-  return cards.slice(startIndex, endIndex);
-})
-
-
-const initialShow = 3; // Jumlah project yang langsung muncul saat halaman pertama kali dibuka
-const step = 3; // Jumlah project tambahan yang muncul setiap kali tombol "Load More" ditekan
-const toast = useToast();
-const visibleCount = ref(initialShow);
-
-// Computed property untuk memotong array dari index 0 sampai batas visibleCount
-const displayedCards = computed(() => {
-  return cards.slice(0, visibleCount.value);
-});
-
-// Fungsi untuk mengeksekusi penambahan data
-const loadMore = () => {
-  visibleCount.value += step;
-  
-   toast.add({
-    title: 'Project Added',
-    description: `You have added ${visibleCount.value} projects.`,
-    icon: 'i-lucide-check-circle',
-    color: 'primary',
-    duration: 3000,
-  })
-};
+const featuredCards = computed(() => cards.filter((c) => c.featured));
+const archiveCards = computed(() => cards.filter((c) => !c.featured));
 </script>
 
 <template>
-  <section id="projects" class="py-20 lg:py-32 w-full">
-    <UContainer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Header -->
-      <div 
-        class="text-center max-w-3xl mx-auto mb-16"
-        v-motion-slide-visible-bottom
-      >
-        <h2 class="text-primary font-semibold tracking-widest uppercase text-sm mb-3">
-          Portfolio
-        </h2>
-        <h3 class="font-poppins text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-          Featured Projects
-        </h3>
-        <!-- <p class="text-gray-600 dark:text-gray-400 text-base md:text-lg">
-          Beberapa proyek unggulan yang pernah saya kerjakan, berfokus pada desain antarmuka yang modern, responsif, dan performa yang optimal.
-        </p> -->
+  <section id="projects" class="py-20 lg:py-28 border-t border-[var(--ui-border)]">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <!-- Left-Aligned Editorial Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+            01 / Proyek Pilihan
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ui-text)] mt-2">
+            Karya &amp; Studi Kasus
+          </h2>
+        </div>
+
+        <p class="text-sm text-[var(--ui-text-muted)] max-w-sm leading-relaxed">
+          Dua proyek utama berskala produksi dan empat proyek eksplorasi arsitektur web.
+        </p>
       </div>
 
-      <!-- Projects Grid -->
-      <UPageGrid>
-        <div
-          v-for="(card, index) in displayedCards"
+      <!-- Featured Case Studies -->
+      <div class="divide-y divide-[var(--ui-border)] border-t border-[var(--ui-border)]">
+        <article
+          v-for="(card, index) in featuredCards"
           :key="card.id"
-          v-motion-slide-visible-bottom
-          :delay="index * 100"
+          class="py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center group"
         >
-          <UPageCard
-            :title="card.title"
-            :description="card.description?.slice(0, 100) + '...'"
-            :to="card.to"
-            :reverse="true"
-            spotlight
-            spotlight-color="primary"
-            class="group h-full"
-            
-          >
-            <!-- Image Container with Hover Zoom -->
-            <div class="w-full relative aspect-[4/3] sm:aspect-video overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800/50">
+          <!-- Visual Frame -->
+          <div :class="['lg:col-span-7', index % 2 === 1 ? 'lg:order-2' : '']">
+            <NuxtLink
+              :to="card.to"
+              class="block overflow-hidden rounded-xl border border-[var(--ui-border)] bg-[var(--ui-bg-muted)] aspect-[16/10]"
+            >
               <NuxtImg
                 format="webp"
                 loading="lazy"
                 :src="card.images"
                 :alt="card.title"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
-              <!-- Gradient Overlay -->
-              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </div>
+            </NuxtLink>
+          </div>
 
-            <!-- Bottom Section (Tech Stack / Icons) -->
-            <div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-100 dark:border-gray-800/50">
-              <UTooltip 
-                v-for="ic in card.icons.slice(0, 5)" 
-                :key="ic.id" 
-                :text="ic.title"
+          <!-- Editorial Copy -->
+          <div :class="['lg:col-span-5', index % 2 === 1 ? 'lg:order-1' : '']">
+            <p class="font-mono text-xs text-[var(--ui-text-muted)]">
+              {{ String(index + 1).padStart(2, "0") }} · {{ card.category }} · {{ card.year }}
+            </p>
+
+            <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ui-text)] mt-3">
+              <NuxtLink
+                :to="card.to"
+                class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
               >
-                <UIcon :name="ic.icon" class="w-5 h-5 text-gray-500 hover:text-primary transition-colors cursor-pointer" />
-              </UTooltip>
-              <span v-if="card.icons.length > 5" class="text-xs text-gray-400 ml-1">
-                +{{ card.icons.length - 5 }}
+                {{ card.title }}
+              </NuxtLink>
+            </h3>
+
+            <p class="text-sm sm:text-base leading-relaxed text-[var(--ui-text-muted)] mt-4">
+              {{ card.summary }}
+            </p>
+
+            <div class="flex flex-wrap gap-2 mt-6">
+              <span
+                v-for="ic in card.icons"
+                :key="ic.id"
+                class="px-2.5 py-1 text-xs font-mono border border-[var(--ui-border)] rounded-md bg-[var(--ui-bg-elevated)] text-[var(--ui-text)]"
+              >
+                {{ ic.title }}
               </span>
             </div>
-          </UPageCard>
-        </div>
-      </UPageGrid>
 
-      <!-- Pagination -->
-      <!-- <div class="flex justify-between items-center mt-12" v-if="cards.length > itemPerPage">
-        <div class="text-sm text-gray-500 dark:text-gray-400 font-medium">
-          memb`ulatkan ke atas jika ada sisa data
-          Halaman {{ page }} dari {{ Math.ceil(cards.length / itemPerPage) }} (Total {{ cards.length }} Project)
-        </div>
-        <UPagination 
-          v-model:page="page"
-          :items-per-page="itemPerPage" 
-          :total="cards.length" 
-          show-edges 
-          :sibling-count="1" 
-        />
-        
-      </div> -->
-
-      <!-- Area Tombol Load More -->
-      <div 
-        class="flex justify-center mt-16" 
-        v-if="visibleCount < cards.length"
-        v-motion-fade
-      >
-        <UButton
-          @click="loadMore"
-          size="lg"
-          color="primary"
-          variant="soft"
-          icon="i-heroicons-chevron-double-down"
-          class="px-8 py-3 rounded-full font-medium cursor-pointer transition-transform duration-300 hover:scale-105"
-        >
-          Tampilkan Lebih Banyak
-        </UButton>
+            <div class="mt-7">
+              <NuxtLink
+                :to="card.to"
+                class="inline-flex items-center gap-2 text-sm font-medium text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+              >
+                <span>Baca Studi Kasus</span>
+                <UIcon
+                  name="i-heroicons-arrow-right"
+                  class="w-4 h-4 transition-transform group-hover:translate-x-1"
+                />
+              </NuxtLink>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <div 
-        class="flex justify-center mt-16 text-gray-500 dark:text-gray-400 text-sm font-medium" 
-        v-else-if="cards.length > initialShow"
-      >
-        <UIcon name="i-heroicons-check-circle" class="w-5 h-5 mr-2 text-primary" />
-        Semua project telah ditampilkan
-      </div>
+      <!-- Archive Index List -->
+      <div v-if="archiveCards.length > 0" class="mt-16">
+        <div class="mb-6 flex items-baseline justify-between gap-4">
+          <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
+            Arsip Proyek Lainnya
+          </h3>
+          <span class="font-mono text-xs text-[var(--ui-text-muted)]">
+            {{ String(archiveCards.length).padStart(2, "0") }} Proyek
+          </span>
+        </div>
 
-    </UContainer>
+        <div class="border-y border-[var(--ui-border)] divide-y divide-[var(--ui-border)]">
+          <NuxtLink
+            v-for="(card, index) in archiveCards"
+            :key="card.id"
+            :to="card.to"
+            class="group py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[var(--ui-bg-muted)]/60 transition-colors -mx-3 px-3 rounded-lg"
+          >
+            <span class="md:col-span-1 font-mono text-xs text-[var(--ui-text-muted)]">
+              {{ String(index + featuredCards.length + 1).padStart(2, "0") }}
+            </span>
+
+            <span class="md:col-span-3 font-semibold text-base text-[var(--ui-text)] group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors">
+              {{ card.title }}
+            </span>
+
+            <span class="md:col-span-5 text-sm text-[var(--ui-text-muted)] leading-relaxed">
+              {{ card.summary }}
+            </span>
+
+            <span class="md:col-span-2 font-mono text-xs text-[var(--ui-text-muted)] md:text-right">
+              {{ card.year }}
+            </span>
+
+            <span class="md:col-span-1 hidden md:flex justify-end">
+              <UIcon
+                name="i-heroicons-arrow-up-right"
+                class="w-4 h-4 text-[var(--ui-text-muted)] group-hover:text-[var(--ui-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              />
+            </span>
+          </NuxtLink>
+        </div>
+      </div>
+    </div>
   </section>
 </template>

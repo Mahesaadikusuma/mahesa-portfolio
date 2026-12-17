@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useHead({
-  title: "Mahesa Adi Kusuma | Portfolio",
+  title: "Mahesa Adi Kusuma — Full-Stack Web Developer",
 });
 </script>
 
