@@ -14,20 +14,16 @@ const navLinks = [
     <div class="max-w-6xl mx-auto px-6 lg:px-8">
       <!-- Top Closing CTA Block -->
       <div class="py-16 lg:py-20">
-        <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
-          05 / KONTAK
-        </span>
-
-        <h2 class="text-xl sm:text-2xl font-medium text-[var(--ui-text)] mt-4 max-w-xl leading-snug">
+        <h2 class="text-xl sm:text-2xl font-medium text-[var(--ui-text)] max-w-xl leading-snug">
           Tertarik berkolaborasi atau berdiskusi tentang peluang kerja?
         </h2>
 
         <div class="mt-6">
           <a
             href="mailto:mahesaadikusuma@gmail.com"
-            class="text-2xl sm:text-4xl font-serif italic text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 underline underline-offset-8 decoration-[var(--ui-border)] hover:decoration-teal-700 dark:hover:decoration-teal-400 transition-colors break-all sm:break-normal"
+            class="inline-flex items-center gap-2 py-1.5 text-2xl sm:text-4xl font-serif italic text-[var(--ui-text)] hover:text-[var(--ui-accent)] underline underline-offset-8 decoration-[var(--ui-border)] hover:decoration-[var(--ui-accent)] transition-colors break-all sm:break-normal"
           >
-            mahesaadikusuma@gmail.com
+            <span>mahesaadikusuma@gmail.com</span>
           </a>
         </div>
       </div>
@@ -41,7 +37,7 @@ const navLinks = [
             v-for="link in navLinks"
             :key="link.to"
             :to="link.to"
-            class="hover:text-[var(--ui-text)] transition-colors"
+            class="py-1.5 inline-flex items-center hover:text-[var(--ui-text)] transition-colors"
           >
             {{ link.label }}
           </NuxtLink>
@@ -52,19 +48,21 @@ const navLinks = [
             href="https://github.com/Mahesaadikusuma"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-[var(--ui-text)] transition-colors"
+            class="py-1.5 inline-flex items-center gap-1 hover:text-[var(--ui-text)] transition-colors"
           >
-            GitHub ↗
+            <span>GitHub</span>
+            <UIcon name="i-heroicons-arrow-up-right" class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </a>
           <a
             href="https://linkedin.com/in/mahesa-adi-kusuma"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-[var(--ui-text)] transition-colors"
+            class="py-1.5 inline-flex items-center gap-1 hover:text-[var(--ui-text)] transition-colors"
           >
-            LinkedIn ↗
+            <span>LinkedIn</span>
+            <UIcon name="i-heroicons-arrow-up-right" class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </a>
-          <span class="font-mono">Nuxt &amp; Tailwind CSS</span>
+          <span>Nuxt &amp; Tailwind CSS</span>
         </div>
       </div>
     </div>

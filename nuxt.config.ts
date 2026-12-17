@@ -44,7 +44,9 @@ export default defineNuxtConfig({
   nitro: {
     externals: {
       // Hindari hang @vercel/nft saat build lokal di Windows; tetap aktif di Linux CI / serverless deploy
-      trace: process.platform !== "win32",
+      trace:
+        (globalThis as { process?: { platform?: string } }).process
+          ?.platform !== "win32",
     },
   },
 

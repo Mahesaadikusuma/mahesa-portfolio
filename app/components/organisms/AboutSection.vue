@@ -49,31 +49,26 @@ const experiences = [
 <template>
   <div>
     <!-- Band 1: About & Skills -->
-    <section id="about" class="py-20 lg:py-28 border-t border-[var(--ui-border)]">
+    <section id="about" class="py-20 lg:py-28 border-t border-[var(--ui-border)] scroll-mt-16">
       <div class="max-w-6xl mx-auto px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           <!-- Left Column -->
           <div class="lg:col-span-4 space-y-8">
-            <div>
-              <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
-                02 / Tentang
-              </span>
-              <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ui-text)] mt-2">
-                Profil &amp; Keahlian
-              </h2>
-            </div>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ui-text)]">
+              Profil &amp; Keahlian
+            </h2>
 
             <dl class="border-t border-[var(--ui-border)] divide-y divide-[var(--ui-border)] text-sm">
               <div class="py-3 flex justify-between gap-4">
-                <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ui-text-muted)]">Lokasi</dt>
+                <dt class="text-xs font-medium text-[var(--ui-text-muted)]">Lokasi</dt>
                 <dd class="font-medium text-[var(--ui-text)] text-right">Kab. Bekasi, Jawa Barat</dd>
               </div>
               <div class="py-3 flex justify-between gap-4">
-                <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ui-text-muted)]">Pendidikan</dt>
+                <dt class="text-xs font-medium text-[var(--ui-text-muted)]">Pendidikan</dt>
                 <dd class="font-medium text-[var(--ui-text)] text-right">S1 Teknik Informatika</dd>
               </div>
               <div class="py-3 flex justify-between gap-4">
-                <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ui-text-muted)]">IPK Akhir</dt>
+                <dt class="text-xs font-medium text-[var(--ui-text-muted)]">IPK Akhir</dt>
                 <dd class="font-mono font-medium text-[var(--ui-text)] text-right">3.75 / 4.00</dd>
               </div>
             </dl>
@@ -96,7 +91,7 @@ const experiences = [
 
             <!-- Kemampuan Teknis -->
             <div>
-              <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ui-text-muted)] mb-6">
+              <h3 class="text-xs font-medium text-[var(--ui-text-muted)] mb-6">
                 Kemampuan Teknis
               </h3>
 
@@ -106,7 +101,7 @@ const experiences = [
                   :key="group.title"
                   class="p-6"
                 >
-                  <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-teal-700 dark:text-teal-400 mb-4">
+                  <h4 class="text-xs font-medium text-[var(--ui-accent)] mb-4">
                     {{ group.title }}
                   </h4>
                   <ul class="space-y-2 text-sm text-[var(--ui-text)]">
@@ -123,13 +118,10 @@ const experiences = [
     </section>
 
     <!-- Band 2: Work Experience & Education -->
-    <section id="experience" class="py-20 lg:py-28 border-t border-[var(--ui-border)]">
+    <section id="experience" class="py-20 lg:py-28 border-t border-[var(--ui-border)] scroll-mt-16">
       <div class="max-w-6xl mx-auto px-6 lg:px-8">
         <div class="mb-12">
-          <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
-            03 / Pengalaman &amp; Pendidikan
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ui-text)] mt-2">
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ui-text)]">
             Riwayat Karier
           </h2>
         </div>
@@ -148,7 +140,7 @@ const experiences = [
               <h3 class="font-semibold text-lg text-[var(--ui-text)]">
                 {{ exp.title }}
               </h3>
-              <p class="text-sm text-teal-700 dark:text-teal-400 mt-1">
+              <p class="text-sm text-[var(--ui-accent)] mt-1">
                 {{ exp.type }}
               </p>
             </div>

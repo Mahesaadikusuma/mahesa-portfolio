@@ -1,5 +1,5 @@
 <template>
-  <main id="home" class="flex flex-col w-full">
+  <main id="main-content" class="flex flex-col w-full">
     <OrganismsHeroSection />
     <LazyOrganismsProjectsSection />
     <LazyOrganismsAboutSection />

@@ -16,6 +16,8 @@
   --ui-text: #141413;
   --ui-text-muted: #5C5A54;
   --ui-border: #E2DFD6;
+  --ui-accent: #0F766E;
+  --ui-accent-emphasis: #115E59;
 }
 
 .dark {
@@ -27,6 +29,8 @@
   --ui-text: #F2F1EC;
   --ui-text-muted: #A09E95;
   --ui-border: #262622;
+  --ui-accent: #2DD4BF;
+  --ui-accent-emphasis: #5EEAD4;
 }
 
 @layer base {
@@ -35,7 +39,30 @@
   }
 
   body {
-    @apply bg-[var(--ui-bg)] text-[var(--ui-text)] font-sans selection:bg-teal-700/15 dark:selection:bg-teal-400/20;
+    @apply bg-[var(--ui-bg)] text-[var(--ui-text)] font-sans selection:bg-[var(--ui-accent)]/15;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   .no-scrollbar::-webkit-scrollbar {

@@ -2,10 +2,10 @@
   <section class="w-full">
     <div class="max-w-6xl mx-auto px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
       <!-- Top Metadata Row -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[var(--ui-border)] font-mono text-xs uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
-        <span>00 / PORTOFOLIO — BEKASI, INDONESIA</span>
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[var(--ui-border)] text-xs text-[var(--ui-text-muted)]">
+        <span>Bekasi, Indonesia</span>
         <span class="inline-flex items-center gap-2 text-[var(--ui-text)]">
-          <span class="w-1.5 h-1.5 rounded-full bg-teal-700 dark:bg-teal-400" aria-hidden="true" />
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--ui-accent)]" aria-hidden="true" />
           Tersedia untuk peluang kerja
         </span>
       </div>
@@ -16,7 +16,7 @@
           <h1 class="text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-[-0.03em] leading-[1.08] text-[var(--ui-text)]">
             Mahesa Adi Kusuma.
             <br />
-            <span class="font-serif italic font-normal text-teal-800 dark:text-teal-400">
+            <span class="font-serif italic font-normal text-[var(--ui-accent-emphasis)]">
               Membangun aplikasi web yang rapi dan terukur.
             </span>
           </h1>
@@ -35,7 +35,7 @@
               class="bg-[var(--ui-bg-inverted)] text-[var(--ui-bg)] hover:opacity-90 px-5 py-2.5 rounded-lg text-sm font-medium inline-flex items-center gap-2 transition-opacity"
             >
               <span>Lihat Proyek Pilihan</span>
-              <UIcon name="i-heroicons-arrow-down-right" class="w-4 h-4" />
+              <UIcon name="i-heroicons-arrow-down-right" class="w-4 h-4 shrink-0" aria-hidden="true" />
             </NuxtLink>
 
             <a
@@ -51,8 +51,8 @@
       <!-- Bottom 4-Column Swiss Facts Bar -->
       <div class="mt-16 lg:mt-20 pt-8 border-t border-[var(--ui-border)] grid grid-cols-2 lg:grid-cols-4 gap-8">
         <div>
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
-            FOKUS UTAMA
+          <p class="text-xs font-medium text-[var(--ui-text-muted)]">
+            Fokus Utama
           </p>
           <p class="text-sm font-medium text-[var(--ui-text)] mt-2">
             Laravel, Livewire, Vue &amp; Nuxt
@@ -60,8 +60,8 @@
         </div>
 
         <div>
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
-            PENGALAMAN TERAKHIR
+          <p class="text-xs font-medium text-[var(--ui-text-muted)]">
+            Pengalaman Terakhir
           </p>
           <p class="text-sm font-medium text-[var(--ui-text)] mt-2">
             Web Developer Intern, Kemnaker RI
@@ -69,40 +69,43 @@
         </div>
 
         <div>
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
-            PENDIDIKAN
+          <p class="text-xs font-medium text-[var(--ui-text-muted)]">
+            Pendidikan
           </p>
           <p class="text-sm font-medium text-[var(--ui-text)] mt-2">
-            S1 Teknik Informatika · IPK 3.75
+            S1 Teknik Informatika · IPK <span class="font-mono">3.75</span>
           </p>
         </div>
 
         <div>
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
-            TAUTAN
+          <p class="text-xs font-medium text-[var(--ui-text-muted)]">
+            Tautan
           </p>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-sm font-medium">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-sm font-medium">
             <a
               href="https://github.com/Mahesaadikusuma"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+              class="inline-flex items-center gap-1 py-1.5 text-[var(--ui-text)] hover:text-[var(--ui-accent)] transition-colors"
             >
-              GitHub ↗
+              <span>GitHub</span>
+              <UIcon name="i-heroicons-arrow-up-right" class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </a>
             <a
               href="https://linkedin.com/in/mahesa-adi-kusuma"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+              class="inline-flex items-center gap-1 py-1.5 text-[var(--ui-text)] hover:text-[var(--ui-accent)] transition-colors"
             >
-              LinkedIn ↗
+              <span>LinkedIn</span>
+              <UIcon name="i-heroicons-arrow-up-right" class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </a>
             <a
               href="mailto:mahesaadikusuma@gmail.com"
-              class="text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+              class="inline-flex items-center gap-1 py-1.5 text-[var(--ui-text)] hover:text-[var(--ui-accent)] transition-colors"
             >
-              Email ↗
+              <span>Email</span>
+              <UIcon name="i-heroicons-arrow-up-right" class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </div>

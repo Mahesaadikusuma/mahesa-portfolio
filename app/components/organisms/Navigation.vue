@@ -5,6 +5,10 @@ const openMobile = () => {
   mobileOpen.value = true;
 };
 
+const closeMobile = () => {
+  mobileOpen.value = false;
+};
+
 const navItems = [
   { label: "Proyek", to: "/#projects" },
   { label: "Tentang", to: "/#about" },
@@ -24,9 +28,9 @@ const socialLinks = [
     <div class="max-w-6xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
       <NuxtLink
         to="/"
-        class="font-sans text-base font-semibold tracking-tight text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors shrink-0"
+        class="font-sans text-base font-semibold tracking-tight text-[var(--ui-text)] hover:text-[var(--ui-accent)] transition-colors py-1.5 shrink-0"
       >
-        Mahesa<span class="text-teal-700 dark:text-teal-400">.</span>
+        Mahesa<span class="text-[var(--ui-accent)]">.</span>
       </NuxtLink>
 
       <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-8">
@@ -34,7 +38,7 @@ const socialLinks = [
           v-for="item in navItems"
           :key="item.to"
           :to="item.to"
-          class="text-sm text-[var(--ui-text-muted)] hover:text-[var(--ui-text)] transition-colors"
+          class="py-2 text-sm text-[var(--ui-text-muted)] hover:text-[var(--ui-text)] transition-colors"
         >
           {{ item.label }}
         </NuxtLink>
@@ -57,23 +61,23 @@ const socialLinks = [
     <USlideover v-model:open="mobileOpen" title="Navigasi" side="right">
       <template #body>
         <div class="flex flex-col justify-between h-full py-2">
-          <nav aria-label="Navigasi seluler" class="flex flex-col divide-y divide-[var(--ui-border)] border-y border-[var(--ui-border)]">
+          <nav
+            aria-label="Navigasi seluler"
+            class="flex flex-col divide-y divide-[var(--ui-border)] border-y border-[var(--ui-border)]"
+          >
             <NuxtLink
-              v-for="(item, index) in navItems"
+              v-for="item in navItems"
               :key="item.to"
               :to="item.to"
-              class="py-4 flex items-center justify-between text-base font-medium text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
-              @click="mobileOpen = false"
+              class="py-4 text-base font-medium text-[var(--ui-text)] hover:text-[var(--ui-accent)] transition-colors"
+              @click="closeMobile"
             >
-              <span>{{ item.label }}</span>
-              <span class="font-mono text-xs text-[var(--ui-text-muted)]">
-                {{ String(index + 1).padStart(2, "0") }}
-              </span>
+              {{ item.label }}
             </NuxtLink>
           </nav>
 
           <div class="pt-8 space-y-3">
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
+            <p class="text-xs font-medium text-[var(--ui-text-muted)]">
               Tautan
             </p>
             <div class="flex flex-wrap gap-4">
@@ -83,10 +87,11 @@ const socialLinks = [
                 :href="link.href"
                 :target="link.href.startsWith('mailto:') ? undefined : '_blank'"
                 :rel="link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'"
-                class="text-sm font-medium text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
-                @click="mobileOpen = false"
+                class="inline-flex items-center gap-1 py-1.5 text-sm font-medium text-[var(--ui-text)] hover:text-[var(--ui-accent)] transition-colors"
+                @click="closeMobile"
               >
-                {{ link.label }} ↗
+                <span>{{ link.label }}</span>
+                <UIcon name="i-heroicons-arrow-up-right" class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>
           </div>
