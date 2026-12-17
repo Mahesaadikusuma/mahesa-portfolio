@@ -1,17 +1,9 @@
 <script setup lang="ts">
-const skillGroups = [
-  {
-    title: "Back-End & Data",
-    items: ["PHP", "Laravel", "Livewire", "REST API", "MySQL", "Repository Pattern"],
-  },
-  {
-    title: "Front-End",
-    items: ["HTML & CSS", "JavaScript", "TypeScript", "Vue.js", "Nuxt", "Tailwind CSS", "Bootstrap"],
-  },
-  {
-    title: "Alat & Integrasi",
-    items: ["Git & GitHub", "Midtrans API", "Laravel Modules", "Spatie Permission", "Figma"],
-  },
+const specs = [
+  { label: "Pendidikan", value: "S1 Teknik Informatika · Universitas Esa Unggul (IPK 3.75 / 4.00)" },
+  { label: "Back-End", value: "PHP, Laravel, Livewire, REST API, MySQL, Repository Pattern" },
+  { label: "Front-End", value: "TypeScript, JavaScript, Vue.js, Nuxt, Tailwind CSS, Bootstrap" },
+  { label: "Arsitektur & Alat", value: "Laravel Modules, Spatie Permission, Midtrans API, Git, Figma" },
 ];
 
 const experiences = [
@@ -20,144 +12,119 @@ const experiences = [
     type: "Web Developer Intern · Pusrenaker",
     period: "Nov 2025 — Mei 2026",
     description:
-      "Bertanggung jawab sebagai pengembang Full-Stack/Back-End pada platform SIRENATA di Badan Perencanaan dan Pengembangan Ketenagakerjaan. Membangun sistem verifikasi berjenjang pusat-provinsi-kabupaten/kota, pelacakan progres pembelajaran ASN, serta dokumentasi dan layanan REST API terstruktur.",
+      "Mengembangkan platform SIRENATA pada Badan Perencanaan dan Pengembangan Ketenagakerjaan: alur verifikasi berjenjang pusat-provinsi-kabupaten/kota, pelacakan progres pembelajaran ASN, serta dokumentasi dan layanan REST API terstruktur.",
+    tags: ["Laravel", "Livewire", "Laravel Modules", "REST API"],
   },
   {
     title: "Brainmatics — IlmuKomputer.com",
     type: "Full-Stack Web Developer Intern",
     period: "Agu 2024 — Des 2024",
     description:
-      "Terlibat dalam pengembangan dan pemeliharaan perangkat lunak untuk klien sektor pemerintahan secara end-to-end, mencakup implementasi fitur baru, perbaikan sistem legacy, serta perapihan antarmuka pengguna.",
+      "Terlibat dalam pengembangan dan pemeliharaan perangkat lunak untuk klien sektor pemerintahan secara end-to-end, mencakup implementasi fitur baru, perbaikan bug sistem legacy, dan perapihan antarmuka.",
+    tags: ["PHP", "Laravel", "JavaScript", "UI/UX"],
   },
   {
     title: "SIB Dicoding Cycle 6",
     type: "Peserta Studi Independen · Front-End & Back-End",
     period: "Feb 2024 — Jun 2024",
     description:
-      "Menyelesaikan program Studi Independen Bersertifikat Kampus Merdeka pada jalur pengembangan web Front-End dan Back-End, ditutup dengan kolaborasi tim membangun Capstone Project Nusantara Trip.",
+      "Menyelesaikan jalur pengembangan web Front-End dan Back-End Kampus Merdeka serta membangun Capstone Project Nusantara Trip secara kolaboratif.",
+    tags: ["JavaScript", "Webpack", "PWA", "Laravel"],
   },
   {
     title: "Universitas Esa Unggul",
     type: "S1 Teknik Informatika · IPK 3.75 / 4.00",
     period: "Jan 2021 — Agu 2025",
     description:
-      "Menyelesaikan studi sarjana dengan fokus rekayasa perangkat lunak, perancangan sistem informasi, dan pengembangan aplikasi web Full-Stack termasuk proyek skripsi PiutangKu.",
+      "Fokus pada rekayasa perangkat lunak, perancangan sistem informasi, dan pengembangan aplikasi web Full-Stack termasuk tugas akhir aplikasi akuntansi PiutangKu.",
+    tags: ["Software Engineering", "MySQL", "Repository Pattern"],
   },
 ];
 </script>
 
 <template>
-  <div>
-    <!-- Band 1: About & Skills -->
-    <section id="about" class="py-20 lg:py-28 border-t border-[var(--ui-border)]">
-      <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          <!-- Left Column -->
-          <div class="lg:col-span-4 space-y-8">
-            <div>
-              <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
-                02 / Tentang
-              </span>
-              <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ui-text)] mt-2">
-                Profil &amp; Keahlian
-              </h2>
-            </div>
-
-            <dl class="border-t border-[var(--ui-border)] divide-y divide-[var(--ui-border)] text-sm">
-              <div class="py-3 flex justify-between gap-4">
-                <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ui-text-muted)]">Lokasi</dt>
-                <dd class="font-medium text-[var(--ui-text)] text-right">Kab. Bekasi, Jawa Barat</dd>
-              </div>
-              <div class="py-3 flex justify-between gap-4">
-                <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ui-text-muted)]">Pendidikan</dt>
-                <dd class="font-medium text-[var(--ui-text)] text-right">S1 Teknik Informatika</dd>
-              </div>
-              <div class="py-3 flex justify-between gap-4">
-                <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[var(--ui-text-muted)]">IPK Akhir</dt>
-                <dd class="font-mono font-medium text-[var(--ui-text)] text-right">3.75 / 4.00</dd>
-              </div>
-            </dl>
-          </div>
-
-          <!-- Right Column -->
-          <div class="lg:col-span-8 space-y-12">
-            <div class="space-y-4 max-w-2xl">
-              <p class="text-base leading-relaxed text-[var(--ui-text)]">
-                Saya <span class="font-semibold">Mahesa Adi Kusuma</span>, lulusan Teknik Informatika dari
-                Universitas Esa Unggul yang berfokus pada pengembangan aplikasi web sebagai Front-End, Back-End,
-                maupun Full-Stack Developer.
-              </p>
-              <p class="text-base leading-relaxed text-[var(--ui-text-muted)]">
-                Terbiasa membangun sistem menggunakan ekosistem PHP/Laravel dan JavaScript/Vue/Nuxt dengan perhatian
-                pada struktur kode yang bersih, alur otorisasi yang rapi, serta antarmuka yang nyaman dipakai di
-                berbagai ukuran layar.
-              </p>
-            </div>
-
-            <!-- Kemampuan Teknis -->
-            <div>
-              <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ui-text-muted)] mb-6">
-                Kemampuan Teknis
-              </h3>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 border border-[var(--ui-border)] rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-[var(--ui-border)] bg-[var(--ui-bg-elevated)]">
-                <div
-                  v-for="group in skillGroups"
-                  :key="group.title"
-                  class="p-6"
-                >
-                  <h4 class="font-mono text-xs uppercase tracking-[0.12em] text-teal-700 dark:text-teal-400 mb-4">
-                    {{ group.title }}
-                  </h4>
-                  <ul class="space-y-2 text-sm text-[var(--ui-text)]">
-                    <li v-for="item in group.items" :key="item">
-                      {{ item }}
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+  <div class="space-y-24">
+    <!-- 01 / Tentang -->
+    <section id="about" class="scroll-mt-20">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="font-mono text-xs uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400 shrink-0">
+          01 / Tentang
+        </span>
+        <div class="h-px flex-1 bg-[var(--ui-border)]" aria-hidden="true" />
       </div>
+
+      <div class="space-y-4">
+        <p class="text-sm sm:text-[15px] leading-7 text-[var(--ui-text-muted)]">
+          Saya <span class="font-medium text-[var(--ui-text)]">Mahesa Adi Kusuma</span>, lulusan S1 Teknik Informatika
+          yang berfokus pada pengembangan aplikasi web sebagai Front-End, Back-End, maupun Full-Stack Developer.
+        </p>
+        <p class="text-sm sm:text-[15px] leading-7 text-[var(--ui-text-muted)]">
+          Terbiasa merancang arsitektur kode yang terstruktur, pemisahan hak akses bertingkat, serta antarmuka yang
+          responsif dan mudah dipindai menggunakan ekosistem Laravel, Vue, dan Nuxt.
+        </p>
+      </div>
+
+      <!-- Compact Technical Specification Table -->
+      <dl class="mt-8 rounded-xl border border-[var(--ui-border)] bg-[var(--ui-bg-elevated)] divide-y divide-[var(--ui-border)]">
+        <div
+          v-for="spec in specs"
+          :key="spec.label"
+          class="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline"
+        >
+          <dt class="sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ui-text-muted)]">
+            {{ spec.label }}
+          </dt>
+          <dd class="sm:col-span-8 text-xs sm:text-sm text-[var(--ui-text)] leading-relaxed">
+            {{ spec.value }}
+          </dd>
+        </div>
+      </dl>
     </section>
 
-    <!-- Band 2: Work Experience & Education -->
-    <section id="experience" class="py-20 lg:py-28 border-t border-[var(--ui-border)]">
-      <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <div class="mb-12">
-          <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
-            03 / Pengalaman &amp; Pendidikan
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ui-text)] mt-2">
-            Riwayat Karier
-          </h2>
-        </div>
+    <!-- 02 / Pengalaman -->
+    <section id="experience" class="scroll-mt-20">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="font-mono text-xs uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400 shrink-0">
+          02 / Pengalaman
+        </span>
+        <div class="h-px flex-1 bg-[var(--ui-border)]" aria-hidden="true" />
+      </div>
 
-        <div class="border-y border-[var(--ui-border)] divide-y divide-[var(--ui-border)]">
-          <article
-            v-for="exp in experiences"
-            :key="exp.title"
-            class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 py-8"
-          >
-            <div class="lg:col-span-3 font-mono text-xs text-[var(--ui-text-muted)] pt-1">
-              {{ exp.period }}
-            </div>
+      <div class="space-y-2">
+        <article
+          v-for="exp in experiences"
+          :key="exp.title"
+          class="p-4 -mx-4 rounded-xl border border-transparent hover:border-[var(--ui-border)] hover:bg-[var(--ui-bg-elevated)] transition-colors grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5"
+        >
+          <div class="sm:col-span-3 font-mono text-xs text-[var(--ui-text-muted)] pt-0.5">
+            {{ exp.period }}
+          </div>
 
-            <div class="lg:col-span-4">
-              <h3 class="font-semibold text-lg text-[var(--ui-text)]">
+          <div class="sm:col-span-9 space-y-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-[var(--ui-text)]">
                 {{ exp.title }}
-              </h3>
-              <p class="text-sm text-teal-700 dark:text-teal-400 mt-1">
+              </h2>
+              <p class="text-xs sm:text-sm text-sky-600 dark:text-sky-400 mt-0.5">
                 {{ exp.type }}
               </p>
             </div>
 
-            <p class="lg:col-span-5 text-sm leading-relaxed text-[var(--ui-text-muted)]">
+            <p class="text-sm leading-relaxed text-[var(--ui-text-muted)]">
               {{ exp.description }}
             </p>
-          </article>
-        </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span
+                v-for="tag in exp.tags"
+                :key="tag"
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-[var(--ui-bg-muted)] border border-[var(--ui-border)] text-[var(--ui-text-muted)]"
+              >
+                {{ tag }}
+              </span>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   </div>

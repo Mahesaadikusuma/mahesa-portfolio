@@ -14,7 +14,7 @@ const handleBackHome = () => clearError({ redirect: "/" });
   <UApp>
     <main class="min-h-screen flex items-center bg-[var(--ui-bg)] text-[var(--ui-text)]">
       <div class="max-w-3xl mx-auto px-6 lg:px-8 py-20 w-full">
-        <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+        <span class="font-mono text-xs uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400">
           {{ props.error?.statusCode || 500 }} / {{ isNotFound ? "Halaman Tidak Ditemukan" : "Terjadi Kesalahan" }}
         </span>
 

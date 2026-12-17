@@ -100,7 +100,7 @@ const parseTech = (title: string) => {
 
       <!-- Editorial Header -->
       <header class="pt-10 pb-10">
-        <p class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400">
           {{ card.category }} · {{ card.year }}
         </p>
 
@@ -151,7 +151,7 @@ const parseTech = (title: string) => {
                 :href="card.githubLink"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+                class="text-[var(--ui-text)] hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
               >
                 Kode Sumber ↗
               </a>
@@ -160,7 +160,7 @@ const parseTech = (title: string) => {
                 :href="card.demo"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+                class="text-[var(--ui-text)] hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
               >
                 Demo Langsung ↗
               </a>
@@ -181,7 +181,7 @@ const parseTech = (title: string) => {
           v-if="mainImage"
           type="button"
           aria-label="Perbesar gambar proyek"
-          class="group relative block w-full overflow-hidden rounded-xl border border-[var(--ui-border)] bg-[var(--ui-bg-muted)] cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:focus-visible:ring-teal-400"
+          class="group relative block w-full overflow-hidden rounded-xl border border-[var(--ui-border)] bg-[var(--ui-bg-muted)] cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 dark:focus-visible:ring-sky-400"
           @click="isLightboxOpen = true"
         >
           <NuxtImg
@@ -209,7 +209,7 @@ const parseTech = (title: string) => {
                 class="w-full relative rounded-lg overflow-hidden border transition-all duration-200 cursor-pointer focus:outline-none"
                 :class="
                   mainImage === item.src
-                    ? 'border-teal-700 dark:border-teal-400 ring-1 ring-teal-700 dark:ring-teal-400'
+                    ? 'border-sky-600 dark:border-sky-400 ring-1 ring-sky-600 dark:ring-sky-400'
                     : 'border-[var(--ui-border)] opacity-65 hover:opacity-100'
                 "
                 @click="changeMainImage(item.src)"
@@ -230,7 +230,7 @@ const parseTech = (title: string) => {
         <!-- 01 / Ringkasan Proyek -->
         <section class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
           <div class="lg:col-span-4">
-            <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400">
               01 / Ringkasan Proyek
             </span>
           </div>
@@ -247,7 +247,7 @@ const parseTech = (title: string) => {
           class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12"
         >
           <div class="lg:col-span-4">
-            <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400">
               02 / Fitur Utama
             </span>
           </div>
@@ -275,7 +275,7 @@ const parseTech = (title: string) => {
           class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12"
         >
           <div class="lg:col-span-4">
-            <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400">
               03 / Teknologi &amp; Arsitektur
             </span>
           </div>
@@ -315,7 +315,7 @@ const parseTech = (title: string) => {
 
         <NuxtLink
           :to="nextCard.to"
-          class="group inline-flex items-center gap-3 text-xl sm:text-2xl font-semibold text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
+          class="group inline-flex items-center gap-3 text-xl sm:text-2xl font-semibold text-[var(--ui-text)] hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
         >
           <span>{{ nextCard.title }}</span>
           <UIcon
@@ -333,7 +333,7 @@ const parseTech = (title: string) => {
         <template #header>
           <div class="flex items-start justify-between gap-4 w-full min-w-0">
             <div class="min-w-0">
-              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400">
                 {{ card.title }}
               </span>
               <h3 class="text-base sm:text-lg font-semibold text-[var(--ui-text)] truncate mt-1">
@@ -413,7 +413,7 @@ const parseTech = (title: string) => {
 
     <!-- Not Found Fallback -->
     <div v-else class="max-w-3xl mx-auto px-6 lg:px-8 py-28">
-      <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+      <span class="font-mono text-xs uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400">
         404 / Proyek Tidak Ditemukan
       </span>
       <h1 class="text-3xl font-semibold text-[var(--ui-text)] mt-3">

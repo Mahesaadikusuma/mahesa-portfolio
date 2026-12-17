@@ -17,21 +17,19 @@ export default defineNuxtConfig({
     "@nuxt/scripts",
     "@nuxt/fonts",
   ],
+  colorMode: {
+    preference: "dark",
+    fallback: "dark",
+  },
   fonts: {
     families: [
       {
-        name: "Plus Jakarta Sans",
+        name: "Geist",
         provider: "google",
         weights: [400, 500, 600, 700],
       },
       {
-        name: "Instrument Serif",
-        provider: "google",
-        weights: [400],
-        styles: ["normal", "italic"],
-      },
-      {
-        name: "JetBrains Mono",
+        name: "Geist Mono",
         provider: "google",
         weights: [400, 500],
       },
@@ -44,7 +42,9 @@ export default defineNuxtConfig({
   nitro: {
     externals: {
       // Hindari hang @vercel/nft saat build lokal di Windows; tetap aktif di Linux CI / serverless deploy
-      trace: process.platform !== "win32",
+      trace:
+        (globalThis as { process?: { platform?: string } }).process
+          ?.platform !== "win32",
     },
   },
 

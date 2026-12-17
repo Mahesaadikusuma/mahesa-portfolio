@@ -45,93 +45,83 @@ const closeModal = () => {
 </script>
 
 <template>
-  <section id="certificate" class="py-20 lg:py-28 border-t border-[var(--ui-border)]">
-    <div class="max-w-6xl mx-auto px-6 lg:px-8">
-      <!-- Left-Aligned Editorial Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
-            04 / Sertifikasi
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ui-text)] mt-2">
-            Sertifikat &amp; Program
-          </h2>
-        </div>
+  <section id="certificate" class="scroll-mt-20">
+    <!-- Blueprint Section Header -->
+    <div class="flex items-center gap-3 mb-8">
+      <span class="font-mono text-xs uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400 shrink-0">
+        04 / Sertifikat
+      </span>
+      <div class="h-px flex-1 bg-[var(--ui-border)]" aria-hidden="true" />
+    </div>
 
-        <p class="text-sm text-[var(--ui-text-muted)] max-w-sm leading-relaxed">
-          Bukti penyelesaian program magang industri dan studi independen bersertifikat.
-        </p>
-      </div>
-
-      <!-- 3-Column Editorial Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <article
-          v-for="card in certificates"
-          :key="card.id"
-          class="group flex flex-col"
+    <!-- 2-Column Bordered Elevated Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <article
+        v-for="card in certificates"
+        :key="card.id"
+        class="group rounded-xl border border-[var(--ui-border)] bg-[var(--ui-bg-elevated)] overflow-hidden hover:border-sky-600/40 dark:hover:border-sky-400/40 transition-colors flex flex-col"
+      >
+        <button
+          type="button"
+          class="w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+          :aria-label="`Lihat sertifikat ${card.title}`"
+          @click="openModal(card)"
         >
+          <div class="w-full aspect-[16/10] overflow-hidden bg-[var(--ui-bg-muted)] border-b border-[var(--ui-border)]">
+            <NuxtImg
+              v-if="card.image"
+              format="webp"
+              loading="lazy"
+              :src="card.image"
+              :alt="card.title"
+              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+            <div
+              v-else
+              class="w-full h-full flex items-center justify-center text-[var(--ui-text-muted)]"
+            >
+              <UIcon name="i-heroicons-photo" class="w-10 h-10 opacity-40" />
+            </div>
+          </div>
+        </button>
+
+        <div class="p-4 flex-1 flex flex-col">
+          <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ui-text-muted)]">
+            {{ card.type }}
+          </span>
+
+          <h3 class="text-sm font-semibold text-[var(--ui-text)] mt-1 leading-snug">
+            {{ card.title }}
+          </h3>
+
+          <p v-if="hasPosition(card)" class="text-xs text-sky-600 dark:text-sky-400 mt-0.5">
+            {{ card.position }}
+          </p>
+          <p v-else-if="hasProvider(card)" class="text-xs text-sky-600 dark:text-sky-400 mt-0.5">
+            {{ card.provider }}
+          </p>
+
+          <p v-if="card.description" class="text-xs text-[var(--ui-text-muted)] mt-2 leading-relaxed flex-1">
+            {{ card.description }}
+          </p>
+
           <button
             type="button"
-            class="w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:focus-visible:ring-teal-400 rounded-lg"
-            :aria-label="`Lihat sertifikat ${card.title}`"
+            class="mt-3 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--ui-text)] hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer w-fit"
             @click="openModal(card)"
           >
-            <div class="w-full aspect-[4/3] overflow-hidden rounded-lg border border-[var(--ui-border)] bg-[var(--ui-bg-muted)]">
-              <NuxtImg
-                v-if="card.image"
-                format="webp"
-                loading="lazy"
-                :src="card.image"
-                :alt="card.title"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-              <div
-                v-else
-                class="w-full h-full flex items-center justify-center text-[var(--ui-text-muted)]"
-              >
-                <UIcon name="i-heroicons-photo" class="w-10 h-10 opacity-40" />
-              </div>
-            </div>
+            <span>Lihat</span>
+            <span aria-hidden="true">↗</span>
           </button>
-
-          <div class="mt-4 flex-1 flex flex-col">
-            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ui-text-muted)]">
-              {{ card.type }}
-            </span>
-
-            <h3 class="font-semibold text-base text-[var(--ui-text)] mt-1.5 leading-snug">
-              {{ card.title }}
-            </h3>
-
-            <p v-if="hasPosition(card)" class="text-sm text-teal-700 dark:text-teal-400 mt-0.5">
-              {{ card.position }}
-            </p>
-            <p v-else-if="hasProvider(card)" class="text-sm text-teal-700 dark:text-teal-400 mt-0.5">
-              {{ card.provider }}
-            </p>
-
-            <p v-if="card.description" class="text-sm text-[var(--ui-text-muted)] mt-2 leading-relaxed flex-1">
-              {{ card.description }}
-            </p>
-
-            <button
-              type="button"
-              class="mt-4 inline-flex items-center gap-1 text-xs font-mono uppercase tracking-[0.1em] text-[var(--ui-text)] hover:text-teal-700 dark:hover:text-teal-400 transition-colors cursor-pointer w-fit"
-              @click="openModal(card)"
-            >
-              <span>Lihat Sertifikat</span>
-              <span aria-hidden="true">↗</span>
-            </button>
-          </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </div>
 
     <!-- Modal Preview -->
     <UModal scrollable v-model:open="modal.isOpen" :ui="{ content: 'sm:max-w-3xl bg-[var(--ui-bg-elevated)]' }">
       <template #header>
         <div class="min-w-0">
-          <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+          <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400">
             {{ modal.subtitle }}
           </span>
           <h3 class="text-base sm:text-lg font-semibold text-[var(--ui-text)] truncate mt-1">

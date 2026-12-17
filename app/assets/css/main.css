@@ -2,31 +2,30 @@
 @import "@nuxt/ui";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --ui-bg: #F7F6F2;
-  --ui-bg-muted: #EFEDE7;
+  --ui-bg: #FAFAFA;
+  --ui-bg-muted: #F2F2F5;
   --ui-bg-elevated: #FFFFFF;
-  --ui-bg-accented: #E6E3DA;
-  --ui-bg-inverted: #141413;
-  --ui-text: #141413;
-  --ui-text-muted: #5C5A54;
-  --ui-border: #E2DFD6;
+  --ui-bg-accented: #E6E6EB;
+  --ui-bg-inverted: #09090B;
+  --ui-text: #09090B;
+  --ui-text-muted: #52525B;
+  --ui-border: #E4E4E7;
 }
 
 .dark {
-  --ui-bg: #111110;
-  --ui-bg-muted: #181816;
-  --ui-bg-elevated: #1D1D1A;
-  --ui-bg-accented: #262622;
-  --ui-bg-inverted: #F2F1EC;
-  --ui-text: #F2F1EC;
-  --ui-text-muted: #A09E95;
-  --ui-border: #262622;
+  --ui-bg: #09090B;
+  --ui-bg-muted: #111114;
+  --ui-bg-elevated: #141418;
+  --ui-bg-accented: #1D1D22;
+  --ui-bg-inverted: #F4F4F5;
+  --ui-text: #F4F4F5;
+  --ui-text-muted: #9A9AA6;
+  --ui-border: #222228;
 }
 
 @layer base {
@@ -35,7 +34,7 @@
   }
 
   body {
-    @apply bg-[var(--ui-bg)] text-[var(--ui-text)] font-sans selection:bg-teal-700/15 dark:selection:bg-teal-400/20;
+    @apply bg-[var(--ui-bg)] text-[var(--ui-text)] font-sans selection:bg-sky-500/20;
   }
 
   .no-scrollbar::-webkit-scrollbar {
