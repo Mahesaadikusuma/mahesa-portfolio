@@ -16,24 +16,60 @@ const nextCard = computed<CardItem | undefined>(() => {
   return cards[(currentIndex.value + 1) % cards.length];
 });
 
-useHead(() => ({
-  title: card.value
-    ? `${card.value.title} — Mahesa Adi Kusuma`
-    : `Proyek Tidak Ditemukan — Mahesa Adi Kusuma`,
-}));
+useSeoMeta({
+  title: () =>
+    card.value
+      ? `${card.value.title} — Mahesa Adi Kusuma`
+      : "Proyek Tidak Ditemukan — Mahesa Adi Kusuma",
+  description: () => card.value?.summary || card.value?.description?.slice(0, 160) || "",
+  ogTitle: () =>
+    card.value ? `${card.value.title} — Studi Kasus` : "Proyek Tidak Ditemukan",
+  ogDescription: () => card.value?.summary || "",
+  ogImage: () => card.value?.images || "",
+  ogType: "article",
+  twitterCard: "summary_large_image",
+});
 
 const mainImage = ref("");
+const isLightboxOpen = ref(false);
+
+const galleries = computed(() => card.value?.galleries ?? []);
+const activeGalleryIndex = computed(() =>
+  galleries.value.findIndex((item) => item.src === mainImage.value)
+);
+const activeGalleryItem = computed(() =>
+  activeGalleryIndex.value >= 0 ? galleries.value[activeGalleryIndex.value] : undefined
+);
 
 watch(
   card,
   (newCard) => {
     mainImage.value = newCard?.images ?? "";
+    isLightboxOpen.value = false;
   },
   { immediate: true }
 );
 
 const changeMainImage = (src: string) => {
   mainImage.value = src;
+};
+
+const closeLightbox = () => {
+  isLightboxOpen.value = false;
+};
+
+const showPrevImage = () => {
+  if (galleries.value.length <= 1) return;
+  const idx = activeGalleryIndex.value >= 0 ? activeGalleryIndex.value : 0;
+  const prevIdx = (idx - 1 + galleries.value.length) % galleries.value.length;
+  mainImage.value = galleries.value[prevIdx]!.src;
+};
+
+const showNextImage = () => {
+  if (galleries.value.length <= 1) return;
+  const idx = activeGalleryIndex.value >= 0 ? activeGalleryIndex.value : 0;
+  const nextIdx = (idx + 1) % galleries.value.length;
+  mainImage.value = galleries.value[nextIdx]!.src;
 };
 
 const parseTech = (title: string) => {
@@ -141,16 +177,24 @@ const parseTech = (title: string) => {
 
       <!-- Visual Frame & Interactive Thumbnail Gallery -->
       <section aria-label="Galeri proyek" class="space-y-4">
-        <div class="overflow-hidden rounded-xl border border-[var(--ui-border)] bg-[var(--ui-bg-muted)]">
+        <button
+          v-if="mainImage"
+          type="button"
+          aria-label="Perbesar gambar proyek"
+          class="group relative block w-full overflow-hidden rounded-xl border border-[var(--ui-border)] bg-[var(--ui-bg-muted)] cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:focus-visible:ring-teal-400"
+          @click="isLightboxOpen = true"
+        >
           <NuxtImg
-            v-if="mainImage"
             format="webp"
             loading="lazy"
             :src="mainImage"
-            :alt="card.title"
-            class="w-full max-h-[600px] object-cover"
+            :alt="activeGalleryItem?.title || card.title"
+            class="w-full max-h-[600px] object-cover transition-transform duration-500 group-hover:scale-[1.01]"
           />
-        </div>
+          <span class="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-md border border-[var(--ui-border)] bg-[var(--ui-bg)]/90 backdrop-blur-sm font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--ui-text)] opacity-0 group-hover:opacity-100 transition-opacity">
+            Perbesar ↗
+          </span>
+        </button>
 
         <div v-if="card.galleries && card.galleries.length > 1" class="pt-2">
           <UCarousel
@@ -280,6 +324,91 @@ const parseTech = (title: string) => {
           />
         </NuxtLink>
       </div>
+      <!-- Lightbox Modal -->
+      <UModal
+        scrollable
+        v-model:open="isLightboxOpen"
+        :ui="{ content: 'sm:max-w-5xl bg-[var(--ui-bg-elevated)]' }"
+      >
+        <template #header>
+          <div class="flex items-start justify-between gap-4 w-full min-w-0">
+            <div class="min-w-0">
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+                {{ card.title }}
+              </span>
+              <h3 class="text-base sm:text-lg font-semibold text-[var(--ui-text)] truncate mt-1">
+                {{ activeGalleryItem?.title || card.title }}
+              </h3>
+            </div>
+            <span
+              v-if="galleries.length > 1 && activeGalleryIndex >= 0"
+              class="font-mono text-xs text-[var(--ui-text-muted)] shrink-0 pt-1"
+            >
+              {{ activeGalleryIndex + 1 }} / {{ galleries.length }}
+            </span>
+          </div>
+        </template>
+
+        <template #body>
+          <div class="relative bg-[var(--ui-bg-muted)] border border-[var(--ui-border)] h-[65vh] sm:h-[72vh] flex items-center justify-center overflow-hidden rounded-lg">
+            <NuxtImg
+              v-if="mainImage"
+              :src="mainImage"
+              :alt="activeGalleryItem?.title || card.title"
+              class="max-w-full max-h-full w-auto h-auto object-contain"
+            />
+          </div>
+        </template>
+
+        <template #footer>
+          <div class="flex flex-wrap items-center justify-between gap-2 w-full">
+            <div v-if="galleries.length > 1" class="flex items-center gap-2">
+              <UButton
+                icon="i-heroicons-arrow-left"
+                color="neutral"
+                variant="outline"
+                size="sm"
+                aria-label="Gambar sebelumnya"
+                @click="showPrevImage"
+              >
+                Sebelumnya
+              </UButton>
+              <UButton
+                trailing-icon="i-heroicons-arrow-right"
+                color="neutral"
+                variant="outline"
+                size="sm"
+                aria-label="Gambar berikutnya"
+                @click="showNextImage"
+              >
+                Berikutnya
+              </UButton>
+            </div>
+            <div v-else />
+
+            <div class="flex items-center gap-2">
+              <UButton
+                icon="i-heroicons-arrow-top-right-on-square"
+                color="neutral"
+                variant="outline"
+                size="sm"
+                :to="mainImage"
+                target="_blank"
+              >
+                Buka Gambar Asli
+              </UButton>
+              <UButton
+                color="neutral"
+                variant="solid"
+                size="sm"
+                @click="closeLightbox"
+              >
+                Tutup
+              </UButton>
+            </div>
+          </div>
+        </template>
+      </UModal>
     </div>
 
     <!-- Not Found Fallback -->

@@ -1,6 +1,10 @@
 <script setup lang="ts">
 const mobileOpen = ref(false);
 
+const openMobile = () => {
+  mobileOpen.value = true;
+};
+
 const navItems = [
   { label: "Proyek", to: "/#projects" },
   { label: "Tentang", to: "/#about" },
@@ -45,7 +49,7 @@ const socialLinks = [
           variant="ghost"
           icon="i-heroicons-bars-3"
           aria-label="Buka menu navigasi"
-          @click="mobileOpen = true"
+          @click="openMobile"
         />
       </div>
     </div>

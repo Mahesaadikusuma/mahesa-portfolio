@@ -15,7 +15,6 @@ export default defineNuxtConfig({
     "@nuxt/image",
     "@nuxt/ui",
     "@nuxt/scripts",
-    "@vueuse/motion/nuxt",
     "@nuxt/fonts",
   ],
   fonts: {
@@ -40,6 +39,13 @@ export default defineNuxtConfig({
   },
   image: {
     inject: true,
+  },
+
+  nitro: {
+    externals: {
+      // Hindari hang @vercel/nft saat build lokal di Windows; tetap aktif di Linux CI / serverless deploy
+      trace: process.platform !== "win32",
+    },
   },
 
   vite: { plugins: [tailwindcss()] },

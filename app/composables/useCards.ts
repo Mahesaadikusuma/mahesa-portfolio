@@ -240,6 +240,16 @@ const rawProjectsData: RawCardItem[] = [
         id: 15,
         title: "Rencana Tenaga Kerja Daerah Sirenata",
         src: "/images/sirenata/admin-kab-kota/rencana-tenaga-kerja-daerah-kab-kota.png"
+      },
+      {
+        id: 16,
+        title: "Dashboard User Sirenata",
+        src: "/images/sirenata/dsahboard-user/dashboard-user.png"
+      },
+      {
+        id: 17,
+        title: "Detail Course User Sirenata",
+        src: "/images/sirenata/dsahboard-user/course-detail-user.png"
       }
     ],
     

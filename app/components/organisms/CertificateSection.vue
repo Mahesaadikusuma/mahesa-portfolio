@@ -38,6 +38,10 @@ const openModal = (card: Certificate) => {
 const onImageLoad = () => {
   modal.imageLoading = false;
 };
+
+const closeModal = () => {
+  modal.isOpen = false;
+};
 </script>
 
 <template>
@@ -169,7 +173,7 @@ const onImageLoad = () => {
             color="neutral"
             variant="solid"
             size="sm"
-            @click="modal.isOpen = false"
+            @click="closeModal"
           >
             Tutup
           </UButton>
